@@ -1,0 +1,1277 @@
+﻿document_id,title,jenis,nomor,tahun,status_portal,tanggal_disahkan,tanggal_diundangkan,detail_url,pdf_url,filename,sha256,bytes,collected_utc,license_note,relations,error
+,,,,,,,,https://jdih.pom.go.id/view/slide/1788/16/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:26:09.324216+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1788/16/2026/c92a10324374fac681719d63979d00fe"", waiting until ""domcontentloaded""
+"
+,Peraturan BPOM Nomor 17 Tahun 2026 tentang Kriteria dan Tata Laksana Registrasi Obat Kuasi,Peraturan Badan Pengawas Obat dan Makanan,17,2026,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2023 tentang Kriteria dan Tata Laksana Registrasi Obat Kuasi Nomor 7 Tahun 2023,23 Okt 2026,11 Mar 2026,https://jdih.pom.go.id/view/slide/1793/17/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:26:13.573537+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2023 tentang Kriteria dan Tata Laksana Registrasi Obat Kuasi Nomor 7 Tahun 2023 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1793/17/2026/Peraturan%20BPOM%20Nomor%2017%20Tahun%202026%20tentang%20Kriteria%20dan%20Tata%20Laksana%20Registrasi%20Obat%20Kuasi
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:26:44 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2026 tentang Informasi Nilai Gizi pada Label Pangan Olahan,Peraturan Badan Pengawas Obat dan Makanan,10,2026,Berlaku Mencabut Acuan Label Gizi Nomor 9 Tahun 2016 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 16 Tahun 2020 tentang Pencantuman Informasi Nilai Gizi untuk Pangan Olahan yang Diproduksi Oleh Usaha Mikro dan Usaha Kecil Nomor 16 Tahun 2020 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 26 Tahun 2021 tentang Informasi Nilai Gizi pada Label Pangan Olahan Nomor 26 Tahun 2021,9 Jun 2026,17 Jun 2026,https://jdih.pom.go.id/view/slide/1758/10/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:34:49.500603+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Acuan Label Gizi Nomor 9 Tahun 2016 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 16 Tahun 2020 tentang Pencantuman Informasi Nilai Gizi untuk Pangan Olahan yang Diproduksi Oleh Usaha Mikro dan Usaha Kecil No | Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 26 Tahun 2021 tentang Informasi Nilai Gizi pada Label Pangan Olahan Nomor 26 Tahun 2021 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1758/10/2026/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2010%20Tahun%202026%20tentang%20Informasi%20Nilai%20Gizi%20pada%20Label%20Pangan%20Olahan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:34:55 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 11 Tahun 2026 tentang Kemasan Pangan,Peraturan Badan Pengawas Obat dan Makanan,11,2026,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2019 tentang Kemasan Pangan Nomor 20 Tahun 2019,23 Jun 2026,30 Jun 2026,https://jdih.pom.go.id/view/slide/1762/11/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:36:27.023578+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2019 tentang Kemasan Pangan Nomor 20 Tahun 2019 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 23.306        ,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1762/11/2026/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2011%20Tahun%202026%20tentang%20Kemasan%20Pangan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:36:32 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 265 Tahun 2026 Tentang Nilai Kandungan Zat Gizi untuk Pangan Olahan yang Diproduksi oleh Usaha Mikro,Keputusan Kepala BPOM,265,2026,"Berlaku Mencabut Penambahan Jenis, Deskripsi, Nilai Kandungan Gizi, dan Takaran Saji Pangan Olahan yang Diproduksi oleh Usaha Mikro dan Usaha Kecil yang Wajib Mencantumkan Informasi Nilai Gizi Nomor HK.02.02.1.2.12.21.494 Tahun 2021",23 Jun 2026,23 Jun 2026,https://jdih.pom.go.id/view/slide/1764/265/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:38:03.329600+00:00,"Public legal document; verify reuse terms, attribution and exclusions","Mencabut Penambahan Jenis, Deskripsi, Nilai Kandungan Gizi, dan Takaran Saji Pangan Olahan yang Diproduksi oleh Usaha Mikro dan Usaha Kecil yang Wajib Mencantumkan Informasi Nilai Gizi Nomor HK.02.02.1.2.12.21.494 Tahun 2021 Bah","APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1764/265/2026/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20265%20Tahun%202026%20Tentang%20Nilai%20Kandungan%20Zat%20Gizi%20untuk%20Pangan%20Olahan%20yang%20Diproduksi%20oleh%20Usaha%20Mikro
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:38:08 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 289 Tahun 2026 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi,Keputusan Kepala BPOM,289,2026,Berlaku Mencabut Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 316 Tahun 2025 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi pada Badan Pengawas Obat dan Makanan Nomor 316 Tahun 2025,6 Jul 2026,-,https://jdih.pom.go.id/view/slide/1769/289/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:39:40.095128+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 316 Tahun 2025 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi pada Badan Pengawas Obat dan Makanan Nomor 316 Tahun 2025 Bahasa : Indone,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1769/289/2026/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20289%20Tahun%202026%20Tentang%20Penerapan%20Sistem%20Manajemen%20Pengawasan%20Obat%20dan%20Makanan%20Terintegrasi
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:39:46 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peratura Badan Pengawas Obat dan Makanan Nomor 14 Tahun 2026 tentang Pedoman Uji Toksisitas Praklinik Secara In Vivo,Peraturan Badan Pengawas Obat dan Makanan,14,2026,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2022 tentang Pedoman Uji Toksisitas Praklinik secara In Vivo Nomor 10 Tahun 2022,27 Jul 2026,24 Agu 2026,https://jdih.pom.go.id/view/slide/1781/14/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:45:58.522355+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2022 tentang Pedoman Uji Toksisitas Praklinik secara In Vivo Nomor 10 Tahun 2022 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehat,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1781/14/2026/Peratura%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2014%20Tahun%202026%20tentang%20Pedoman%20Uji%20Toksisitas%20Praklinik%20Secara%20In%20Vivo
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:46:03 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peratura Badan Pengawas Obat dan Makanan Nomor 15 Tahun 2026 tentang Pencabutan Peratura Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2020 tentang Penerapan Sistem Manajemen Kinerja Pegawai Negeri Sipil di Lingkungan Badan Pengawas Obat dan Makanan,Peraturan Badan Pengawas Obat dan Makanan,15,2026,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2020 tentang Penerapan Sistem Manajemen Kinerja Pegawai Negeri Sipil di Lingkungan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2020,5 Agu 2026,24 Agu 2026,https://jdih.pom.go.id/view/slide/1782/15/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:47:34.754055+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2020 tentang Penerapan Sistem Manajemen Kinerja Pegawai Negeri Sipil di Lingkungan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2020 Bahasa : Indonesia Lokasi :,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1782/15/2026/Peratura%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2015%20Tahun%202026%20tentang%20Pencabutan%20Peratura%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2010%20Tahun%202020%20tentang%20Penerapan%20Sistem%20Manajemen%20Kinerja%20Pegawai%20Negeri%20Sipil%20di%20Lingkungan%20Badan%20Pengawas%20Obat%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:47:45 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 4 Tahun 2026 tentang Pelaksanaan Farmakovigilans,Peraturan Badan Pengawas Obat dan Makanan,4,2026,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 15 Tahun 2022 tentang Penerapan Farmakovigilans Nomor 15 Tahun 2022,23 Feb 2026,26 Feb 2026,https://jdih.pom.go.id/view/slide/1738/4/2026/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:49:26.109296+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 15 Tahun 2022 tentang Penerapan Farmakovigilans Nomor 15 Tahun 2022 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 27.,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1738/4/2026/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%204%20Tahun%202026%20tentang%20Pelaksanaan%20Farmakovigilans
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:49:32 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 424 Tahun 2025 Tentang Pedoman Rekognisi Laboratorium Eksternal Pengujian Obat dan Bahan Obat,Keputusan Kepala BPOM,424,2025,Berlaku,4 Sep 2025,4 Sep 2025,https://jdih.pom.go.id/view/slide/1682/424/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:58:29.868390+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: read ECONNRESET
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1682/424/2025/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20424%20Tahun%202025%20Tentang%20Pedoman%20Rekognisi%20Laboratorium%20Eksternal%20Pengujian%20Obat%20dan%20Bahan%20Obat
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 25 Tahun 2025 tentang Persyaratan Teknis Bahan Kosmetik,Peraturan Badan Pengawas Obat dan Makanan,25,2025,Berlaku Mencabut Persyaratan Teknis Bahan Kosmetika Nomor 23 Tahun 2019 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 17 Tahun 2022 tentang Perubahan atas Peraturan Badan Pengawas Obat dan Makanan Nomor 23 Tahun 2019 tentang Persyaratan Teknis Bahan Kosmetika Nomor 17 Tahun 2022,9 Sep 2025,3 Okt 2025,https://jdih.pom.go.id/view/slide/1697/25/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T03:58:46.216858+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Persyaratan Teknis Bahan Kosmetika Nomor 23 Tahun 2019 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 17 Tahun 2022 tentang Perubahan atas Peraturan Badan Pengawas Obat dan Makanan Nomor 23 Tahun 2019 tentang ,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1697/25/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2025%20Tahun%202025%20tentang%20Persyaratan%20Teknis%20Bahan%20Kosmetik
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 03:59:19 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 27 Tahun 2025 tentang Standar Kegiatan Usaha dan Produk pada Penyelenggaraan Perizinan Berusaha Berbasis Risiko Subsektor Obat dan Makanan,Peraturan Badan Pengawas Obat dan Makanan,27,2025,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2021 tentang Standar Kegiatan Usaha dan Produk Pada Penyelenggaraan Perizinan Berusaha Berbasis Risiko Sektor Obat dan Makanan Nomor 10 Tahun 2021,3 Okt 2025,3 Okt 2025,https://jdih.pom.go.id/view/slide/1699/27/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:01:39.691609+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 10 Tahun 2021 tentang Standar Kegiatan Usaha dan Produk Pada Penyelenggaraan Perizinan Berusaha Berbasis Risiko Sektor Obat dan Makanan Nomor 10 Tahun 2021 Bahasa : Indone,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1699/27/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2027%20Tahun%202025%20tentang%20Standar%20Kegiatan%20Usaha%20dan%20Produk%20pada%20Penyelenggaraan%20Perizinan%20Berusaha%20Berbasis%20Risiko%20Subsektor%20Obat%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:01:44 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 28 Tahun 2025 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2025-2029,Peraturan Badan Pengawas Obat dan Makanan,28,2025,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2020 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2020-2024 Nomor 9 Tahun 2020,7 Okt 2025,7 Okt 2025,https://jdih.pom.go.id/view/slide/1701/28/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:03:16.153705+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2020 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2020-2024 Nomor 9 Tahun 2020 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Huku,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1701/28/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2028%20Tahun%202025%20tentang%20Rencana%20Strategis%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Tahun%202025-2029
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:03:22 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2025 tentang Petunjuk Pelaksanaan dan Petunjuk Teknis Jabatan Fungsional Pengawas Farmasi dan Makanan,Peraturan Badan Pengawas Obat dan Makanan,29,2025,Berlaku,17 Okt 2025,12 Nov 2025,https://jdih.pom.go.id/view/slide/1710/29/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:05:50.658999+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1710/29/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2029%20Tahun%202025%20tentang%20Petunjuk%20Pelaksanaan%20dan%20Petunjuk%20Teknis%20Jabatan%20Fungsional%20Pengawas%20Farmasi%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:05:56 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 21 Tahun 2025 tentang Pencabutan Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan Makanan Sebagaimana Telah Beberapa Kali Diubah Terakhir dengan Peraturan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2024 tentang Perubahan Kedua Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 Tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat d,Peraturan Badan Pengawas Obat dan Makanan,21,2025,Berlaku Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 5 Tahun 2023 tentang Perubahan atas Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan Makanan Nomor 5 Tahun 2023 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2024 tentang Perubahan Kedua Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2024 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022,26 Jun 2025,3 Jul 2025,https://jdih.pom.go.id/view/slide/1673/21/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:12:30.140306+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 5 Tahun 2023 tentang Perubahan atas Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan M | Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2024 tentang Perubahan Kedua Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Oba | Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 tentang Jabatan dan Kelas Jabatan di Lingkungan Badan Pengawas Obat dan Makanan Nomor 29 Tahun 2022 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bid,"APIRequestContext.get: aborted (ECONNRESET)
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1673/21/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2021%20Tahun%202025%20tentang%20Pencabutan%20Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2029%20Tahun%202022%20tentang%20Jabatan%20dan%20Kelas%20Jabatan%20di%20Lingkungan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Sebagaimana%20Telah%20Beberapa%20Kali%20Diubah%20Terakhir%20dengan%20Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2013%20Tahun%202024%20tentang%20Perubahan%20Kedua%20Atas%20Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2029%20Tahun%202022%20Tentang%20Jabatan%20dan%20Kelas%20Jabatan%20di%20Lingkungan%20Badan%20Pengawas%20Obat%20d
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:12:35 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 22 Tahun 2025 tentang Penarikan dan Pemusnahan Pangan Olahan,Peraturan Badan Pengawas Obat dan Makanan,22,2025,Berlaku Mencabut Penarikan Pangan Dari Peredaran Nomor 22 Tahun 2017,24 Jul 2025,28 Jul 2025,https://jdih.pom.go.id/view/slide/1678/22/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:13:01.899346+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Penarikan Pangan Dari Peredaran Nomor 22 Tahun 2017 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 51.614              Kali Produk Terkait : Peraturan Kepala Badan Pe,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1678/22/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2022%20Tahun%202025%20tentang%20Penarikan%20dan%20Pemusnahan%20Pangan%20Olahan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:13:44 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 24 Tahun 2025 tentang Tata Laksana Persetujuan Obat Pengembangan Baru,Peraturan Badan Pengawas Obat dan Makanan,24,2025,Berlaku Mencabut Tata Laksana dan Penilaian Obat Pengembangan Baru Nomor 16 Tahun 2015,13 Agu 2025,20 Agu 2025,https://jdih.pom.go.id/view/slide/1680/24/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:16:43.989441+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Tata Laksana dan Penilaian Obat Pengembangan Baru Nomor 16 Tahun 2015 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 8.926              Kali Produk Terkait : Peratura,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1680/24/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2024%20Tahun%202025%20tentang%20Tata%20Laksana%20Persetujuan%20Obat%20Pengembangan%20Baru
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:16:48 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2025 tentang Pedoman Kajian Risiko Keamanan dan/atau Mutu Obat dan Bahan Obat,Peraturan Badan Pengawas Obat dan Makanan,9,2025,Berlaku Mencabut Pedoman Pengkajian Keamanan dan/atau Mutu Obat dan Bahan Obat terhadap Cemaran Nitrosamin Nomor 2 Tahun 2023,23 Apr 2025,2 Mei 2025,https://jdih.pom.go.id/view/slide/1653/9/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:20:29.112077+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Pedoman Pengkajian Keamanan dan/atau Mutu Obat dan Bahan Obat terhadap Cemaran Nitrosamin Nomor 2 Tahun 2023 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 12.236    ,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1653/9/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%209%20Tahun%202025%20tentang%20Pedoman%20Kajian%20Risiko%20Keamanan%20dan/atau%20Mutu%20Obat%20dan%20Bahan%20Obat
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:20:34 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 15 Tahun 2025 tentang Perubahan atas Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2022 tentang Tata Naskah Dinas di Lingkungan Badan Pengawas Obat dan Makanan,Peraturan Badan Pengawas Obat dan Makanan,15,2025,Berlaku Mengubah Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2022 tentang Tata Naskah Dinas di Lingkungan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2022,15 Mei 2025,20 Mei 2025,https://jdih.pom.go.id/view/slide/1662/15/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:24:19.817479+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mengubah Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2022 tentang Tata Naskah Dinas di Lingkungan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2022 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum:,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1662/15/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2015%20Tahun%202025%20tentang%20Perubahan%20atas%20Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%206%20Tahun%202022%20tentang%20Tata%20Naskah%20Dinas%20di%20Lingkungan%20Badan%20Pengawas%20Obat%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:24:24 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik,Peraturan Badan Pengawas Obat dan Makanan,20,2025,Berlaku Dicabut Oleh Peraturan BPOM 16 Tahun 2026 tentang Sertifikasi Cara Pembuatan Obat yang Baik dan Cara Distribusi Obat yang Baik Nomor 16 Tahun 2026 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2020 tentang Perubahan Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2019 Tentang Pedoman Teknis Cara Distribusi Obat Yang Baik Nomor 6 Tahun 2020 Dicabut Oleh Peraturan BPOM 16 Tahun 2026 tentang Sertifikasi Cara Pembuatan Obat yang Baik dan Cara Distribusi Obat yang Baik Nomor 16 Tahun 2026 Mencabut Pedoman Teknis Cara Distribusi Obat Yang Baik Nomor 9 Tahun 2019,24 Jun 2025,3 Jul 2025,https://jdih.pom.go.id/view/slide/1672/20/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:27:04.907463+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh  Peraturan BPOM 16 Tahun 2026 tentang Sertifikasi Cara Pembuatan Obat yang Baik dan Cara Distribusi Obat yang Baik Nomor 16 Tahun 2026 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2020 tentang Peruba | Dicabut Oleh  Peraturan BPOM 16 Tahun 2026 tentang Sertifikasi Cara Pembuatan Obat yang Baik dan Cara Distribusi Obat yang Baik Nomor 16 Tahun 2026 Mencabut Pedoman Teknis Cara Distribusi Obat Yang Baik Nomor 9 Tahun 2019 Bahasa : I,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1672/20/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2020%20Tahun%202025%20tentang%20Standar%20Cara%20Distribusi%20Obat%20yang%20Baik
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:27:09 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 316 Tahun 2025 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi pada Badan Pengawas Obat dan Makanan,Keputusan Kepala BPOM,316,2025,Berlaku Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 289 Tahun 2026 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi Nomor 289 Tahun 2026,23 Mei 2025,23 Mei 2025,https://jdih.pom.go.id/view/slide/1689/316/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:30:09.734279+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 289 Tahun 2026 Tentang Penerapan Sistem Manajemen Pengawasan Obat dan Makanan Terintegrasi Nomor 289 Tahun 2026 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisas,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1689/316/2025/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20316%20Tahun%202025%20Tentang%20Penerapan%20Sistem%20Manajemen%20Pengawasan%20Obat%20dan%20Makanan%20Terintegrasi%20pada%20Badan%20Pengawas%20Obat%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:30:15 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 70 Tahun 2025 tentang Perubahan Kategori Pangan dan Perubahan Bahan Baku Yang Berasal Dari Tanaman atau Hewan,Keputusan Kepala BPOM,70,2025,Berlaku,3 Feb 2025,3 Feb 2025,https://jdih.pom.go.id/view/slide/1639/70/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:33:15.124217+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1639/70/2025/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2070%20Tahun%202025%20tentang%20Perubahan%20Kategori%20Pangan%20dan%20Perubahan%20Bahan%20Baku%20Yang%20Berasal%20Dari%20Tanaman%20atau%20Hewan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:33:20 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 11 Tahun 2025 tentang Standar Cara Pembuatan Obat yang Baik di Unit Pengelola Darah dan Bank Plasma,Peraturan Badan Pengawas Obat dan Makanan,11,2025,Berlaku Mencabut Penerapan Pedoman Cara Pembuatan Obat Yang Baik di Unit Transfusi Darah dan Pusat Plasmaferesis Nomor 10 Tahun 2017,23 Apr 2025,2 Mei 2025,https://jdih.pom.go.id/view/slide/1655/11/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:38:50.591912+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Penerapan Pedoman Cara Pembuatan Obat Yang Baik di Unit Transfusi Darah dan Pusat Plasmaferesis Nomor 10 Tahun 2017 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 17.,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1655/11/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2011%20Tahun%202025%20tentang%20Standar%20Cara%20Pembuatan%20Obat%20yang%20Baik%20di%20Unit%20Pengelola%20Darah%20dan%20Bank%20Plasma
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:38:55 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 433 Tahun 2024 tentang Perubahan atas Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 317 Tahun 2023 tentang Penerapan Pilot Project E-Labeling,Keputusan Kepala BPOM,433,2024,Berlaku,11 Nov 2024,11 Nov 2024,https://jdih.pom.go.id/view/slide/1621/433/2024/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:42:40.691319+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1621/433/2024/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20433%20Tahun%202024%20tentang%20Perubahan%20atas%20Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20317%20Tahun%202023%20tentang%20Penerapan%20Pilot%20Project%20E-Labeling
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:42:45 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 1 Tahun 2025 tentang Petunjuk Teknis Pengelolaan Dana Bantuan Operasional Kesehatan Pengawasan Obat dan Makanan Tahun Anggaran 2025,Peraturan Badan Pengawas Obat dan Makanan,1,2025,Tidak Berlaku,9 Jan 2025,20 Jan 2025,https://jdih.pom.go.id/view/slide/1634/1/2025/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:45:42.473832+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1634/1/2025/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%201%20Tahun%202025%20tentang%20Petunjuk%20Teknis%20Pengelolaan%20Dana%20Bantuan%20Operasional%20Kesehatan%20Pengawasan%20Obat%20dan%20Makanan%20Tahun%20Anggaran%202025
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:45:49 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Pemerintah Republik Indonesia Nomor 28 Tahun 2024 tentang Peraturan Pelaksanaan Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan,Peraturan Pemerintah,28,2024,Berlaku Mencabut Pengamanan bahan yang Mengandung Zat Adiktif Berupa Produk Tembakau Bagi Kesehatan Nomor 109 Tahun 2012,26 Jul 2024,26 Jul 2024,https://jdih.pom.go.id/view/slide/1589/28/2024/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:50:49.546804+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Pengamanan bahan yang Mengandung Zat Adiktif Berupa Produk Tembakau Bagi Kesehatan Nomor 109 Tahun 2012 Bahasa : Indonesia Lokasi : - Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 6.028              Kali Kembali 2024PP0,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1589/28/2024/Peraturan%20Pemerintah%20Republik%20Indonesia%20Nomor%2028%20Tahun%202024%20tentang%20Peraturan%20Pelaksanaan%20Undang-Undang%20Nomor%2017%20Tahun%202023%20tentang%20Kesehatan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:50:56 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Menteri Keuangan Nomor 73 Tahun 2024 tentang Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil yang Berlaku pada Badan Pengawas Obat dan Makanan,Peraturan Menteri Keuangan,73,2024,Berlaku,10 Okt 2024,18 Okt 2024,https://jdih.pom.go.id/view/slide/1740/73/2024/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T04:56:08.294308+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1740/73/2024/Peraturan%20Menteri%20Keuangan%20Nomor%2073%20Tahun%202024%20tentang%20Jenis%20dan%20Tarif%20atas%20Jenis%20Penerimaan%20Negara%20Bukan%20Pajak%20yang%20Bersifat%20Volatil%20yang%20Berlaku%20pada%20Badan%20Pengawas%20Obat%20dan%20Makanan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 04:56:13 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2024 tentang Standar Cara Pembuatan Obat yang Baik,Peraturan Badan Pengawas Obat dan Makanan,7,2024,Berlaku Diubah Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2025 tentang Perubahan Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2024 tentang Standar Cara Pembuatan Obat Yang Baik Nomor 7 Tahun 2025 Mencabut Peraturan Kepala Badan Pengawas Obat dan Makanan Republik Indonesia Nomor 40 Tahun 2013 tentang Pedoman Pengelolaan Prekursor Farmasi dan Obat Mengandung Prekursor Farmasi Nomor 40 Tahun 2013 Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 34 Tahun 2018 tentang Pedoman Cara Pembuatan Obat Yang Baik Nomor 34 Tahun 2018,2 Mei 2024,21 Mei 2024,https://jdih.pom.go.id/view/slide/1564/7/2024/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:00:17.139837+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Diubah Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2025 tentang Perubahan Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 7 Tahun 2024 tentang Standar Cara Pembuatan Obat Yang Baik Nomor 7 Tahun 2025 Mencabut  | Mencabut Peraturan Badan Pengawas Obat dan Makanan Nomor 34 Tahun 2018 tentang Pedoman Cara Pembuatan Obat Yang Baik Nomor 34 Tahun 2018 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah ,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1564/7/2024/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%207%20Tahun%202024%20%20tentang%20Standar%20Cara%20Pembuatan%20Obat%20yang%20Baik
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:00:21 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 22 Tahun 2023 tentang Bahan Baku yang Dilarang dalam Pangan Olahan dan Bahan yang Dilarang Digunakan sebagai Bahan Tambahan Pangan,Peraturan Badan Pengawas Obat dan Makanan,22,2023,Berlaku Mencabut Bahan Baku yang Dilarang Dalam Pangan Olahan Nomor 7 Tahun 2018,15 Agu 2023,15 Agu 2023,https://jdih.pom.go.id/view/slide/1513/22/2023/c92a10324374fac681719d63979d00fe,https://jdih.pom.go.id/download/rule/1610/22/2023/Regulation Of The Indonesia Food and Drug Authority Number 22 of 2023 on Prohibited Raw Materials in Processed Food and Prohibited Materials as Food Additives ,,,,2026-11-14T05:09:21.654294+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Bahan Baku yang Dilarang Dalam Pangan Olahan Nomor 7 Tahun 2018 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 15.316              Kali Kembali 2023PERBPOM022 Terjema,duplicate PDF SHA-256
+,Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan,Undang-Undang,17,2023,Berlaku Mencabut Ordonansi Obat Keras Nomor 419 Tahun 1949 Mencabut Kesehatan Nomor 36 Tahun 2009 Mencabut Rumah Sakit Nomor 44 Tahun 2009 Mencabut Tenaga Kesehatan Nomor 36 Tahun 2014 Mencabut Kekarantinaan Kesehatan Nomor 6 Tahun 2018,8 Agu 2023,8 Agu 2023,https://jdih.pom.go.id/view/slide/1504/17/2023/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:14:04.081901+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Ordonansi Obat Keras Nomor 419 Tahun 1949 Mencabut Kesehatan Nomor 36 Tahun 2009 Mencabut Rumah Sakit Nomor 44 Tahun 2009 Mencabut Tenaga Kesehatan Nomor 36 Tahun 2014 Mencabut Kekarantinaan Kesehatan Nomor 6 Tahun 2018,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1504/17/2023/Undang-Undang%20Nomor%2017%20Tahun%202023%20tentang%20Kesehatan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:14:08 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan POM Nomor 148 Tahun 2023 tentang Pedoman Cara Regulatori Obat yang Baik,Keputusan Kepala BPOM,148,2023,Berlaku,11 Mei 2023,-,https://jdih.pom.go.id/view/slide/1491/148/2023/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:21:55.553184+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1491/148/2023/Keputusan%20Kepala%20Badan%20POM%20Nomor%20148%20Tahun%202023%20tentang%20Pedoman%20Cara%20Regulatori%20Obat%20yang%20Baik
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:21:59 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Undang-Undang Nomor 6 Tahun 2023 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 2 Tahun 2022 tentang Cipta Kerja menjadi Undang-Undang,Undang-Undang,6,2023,Berlaku,31 Mar 2023,31 Mar 2023,https://jdih.pom.go.id/view/slide/1515/6/2023/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:26:07.007753+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1515/6/2023/Undang-Undang%20Nomor%206%20Tahun%202023%20tentang%20Penetapan%20Peraturan%20Pemerintah%20Pengganti%20Undang-Undang%20Nomor%202%20Tahun%202022%20tentang%20Cipta%20Kerja%20menjadi%20Undang-Undang
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:26:27 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Pemerintah Pengganti Undang-Undang Republik Indonesia Nomor 2 Tahun 2022 Tentang Cipta Kerja,Peraturan Pemerintah,2,2022,Berlaku,30 Des 2022,30 Des 2022,https://jdih.pom.go.id/view/slide/1462/2/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:37:45.753924+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1462/2/2022/Peraturan%20Pemerintah%20Pengganti%20Undang-Undang%20Republik%20Indonesia%20Nomor%202%20Tahun%202022%20Tentang%20Cipta%20Kerja
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:37:54 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 317 Tahun 2023 tentang Penerapan Pilot Project E-Labeling,Keputusan Kepala BPOM,317,2023,Berlaku Diubah Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 595 Tahun 2025 tentang Perubahan Kedua Atas Keputusan Kepala Badan Badan Pengawas Obat dan Makanan Nomor 317 Tahun 2023 tentang Penerapan Pilot Project E-Labeling Nomor 595 Tahun 2025,9 Jan 2023,9 Jan 2023,https://jdih.pom.go.id/view/slide/1556/317/2023/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:39:51.135429+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Diubah Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 595 Tahun 2025 tentang Perubahan Kedua Atas Keputusan Kepala Badan Badan Pengawas Obat dan Makanan Nomor 317 Tahun 2023 tentang Penerapan Pilot Project E-Labeling N,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1556/317/2023/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20317%20Tahun%202023%20tentang%20Penerapan%20Pilot%20Project%20E-Labeling
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:39:59 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Regulation of the Indonesian Food and Drug Authority on Criteria and Procedures for Health Supplement Registration,Terjemahan Resmi,32,2022,Berlaku,22 Des 2022,26 Des 2022,https://jdih.pom.go.id/view/slide/1568/32/2022/c92a10324374fac681719d63979d00fe,https://jdih.pom.go.id/download/rule/1568/32/2022/Regulation of the Indonesian Food and Drug Authority on Criteria and Procedures for Health Supplement Registration,,,,2026-11-14T05:41:29.850212+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,duplicate PDF SHA-256
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 165 Tahun 2022 tentang Penetapan Informatorium Obat Corona Virus Disease 2019 (COVID-19) di Indonesia Edisi 4,Keputusan Kepala BPOM,165,2022,Berlaku,5 Sep 2022,5 Sep 2022,https://jdih.pom.go.id/view/slide/1442/165/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T05:50:05.876506+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1442/165/2022/Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20165%20Tahun%202022%20tentang%20Penetapan%20Informatorium%20Obat%20Corona%20Virus%20Disease%202019%20(COVID-19)%20di%20Indonesia%20Edisi%204
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 05:50:10 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 73 Tahun 2022 tentang Grand Design Pengelolaan Arsip di Lingkungan Badan Pengawas Obat dan Makanan tahun 2022-2024,Keputusan Kepala BPOM,73,2022,Berlaku,28 Jun 2022,28 Jun 2022,https://jdih.pom.go.id/view/slide/1647/73/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:02:57.012559+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,No valid PDF downloaded; Link does not serve a PDF (could be viewer/login/error)
+,Petunjuk Teknis Penerapan Monitoring Efek Samping Pemegang Izin Edar Obat Tradisional dan Suplemen Kesehatan,Keputusan Kepala BPOM,HK.02.02.1.2.02.22.78,2022,Berlaku,7 Feb 2022,-,https://jdih.pom.go.id/view/slide/1350/HK.02.02.1.2.02.22.78/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:03:35.576188+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1350/HK.02.02.1.2.02.22.78/2022/Petunjuk%20Teknis%20Penerapan%20Monitoring%20Efek%20Samping%20Pemegang%20Izin%20Edar%20Obat%20Tradisional%20dan%20Suplemen%20Kesehatan
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:03:39 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Suplemen I Farmakope Indonesia Edisi VI 2022,Keputusan Menteri Kesehatan,HK.01.07/MENKES/1111/2022,2022,Berlaku,6 Apr 2022,-,https://jdih.pom.go.id/view/slide/1456/HK.01.07%7CMENKES%7C1111%7C2022/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:07:51.236972+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1456/HK.01.07%7CMENKES%7C1111%7C2022/2022/Suplemen%20I%20Farmakope%20Indonesia%20Edisi%20VI%202022
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:07:55 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,"Penambahan Jenis, Deskripsi, Nilai Kandungan Gizi, dan Takaran Saji Pangan Olahan yang Diproduksi oleh Usaha Mikro dan Usaha Kecil yang Wajib Mencantumkan Informasi Nilai Gizi",Keputusan Kepala BPOM,HK.02.02.1.2.12.21.494,2021,Tidak Berlaku Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 265 Tahun 2026 Tentang Nilai Kandungan Zat Gizi untuk Pangan Olahan yang Diproduksi oleh Usaha Mikro Nomor 265 Tahun 2026,28 Des 2021,-,https://jdih.pom.go.id/view/slide/1339/HK.02.02.1.2.12.21.494/2021/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:10:31.131947+00:00,"Public legal document; verify reuse terms, attribution and exclusions","Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 265 Tahun 2026 Tentang Nilai Kandungan Zat Gizi untuk Pangan Olahan yang Diproduksi oleh Usaha Mikro Nomor 265 Tahun 2026 Bahasa : Indonesia, English Lokasi : - Bid","APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1339/HK.02.02.1.2.12.21.494/2021/Penambahan%20Jenis
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:10:35 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 3 Tahun 2022 tentang Persyaratan Teknis Klaim Kosmetika,Peraturan Badan Pengawas Obat dan Makanan,3,2022,Berlaku Mencabut Persyaratan Teknis Kosmetika Nomor 19 Tahun 2015,7 Jan 2022,7 Jan 2022,https://jdih.pom.go.id/view/slide/1343/3/2022/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:13:06.693384+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Kepala Badan Pengawas Obat dan Makanan Nomor 19 Tahun 2015 tentang Persyaratan Teknis Kosmetika Status: Berlaku Mencabut Persyaratan Teknis Kosmetika Nomor 19 Tahun 2015 Bahasa : Indonesia Lokasi : Biro Hukum ,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1343/3/2022/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%203%20Tahun%202022%20tentang%20Persyaratan%20Teknis%20Klaim%20Kosmetika
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:13:14 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Penetapan dan Pengawasan Vitamin D di Atas 1000 IU sampai 4000 IU sebagai Suplemen Kesehatan untuk Keperluan Khusus,Keputusan Kepala BPOM,HK.02.02.1.2.12.21.468,2021,Berlaku,10 Des 2021,-,https://jdih.pom.go.id/view/slide/1331/HK.02.02.1.2.12.21.468/2021/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:20:58.745201+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1331/HK.02.02.1.2.12.21.468/2021/Penetapan%20dan%20Pengawasan%20Vitamin%20D%20di%20Atas%201000%20IU%20sampai%204000%20IU%20sebagai%20Suplemen%20Kesehatan%20untuk%20Keperluan%20Khusus
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:21:03 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1309/HK.02.02.1.2.10.21.414,,,,,2026-11-14T06:28:18.229030+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1309/HK.02.02.1.2.10.21.414
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1309/HK.02.02.1.2.10.21.414"", waiting until ""domcontentloaded""
+"
+,Penetapan Informatorium Obat Corona Virus Disease 2019 (COVID-19) di Indonesia Edisi 3,Keputusan Kepala BPOM,HK.02.02.1.2.10.21.414 TAHUN 2021,2021,Berlaku,7 Okt 2021,-,https://jdih.pom.go.id/view/slide/1309/HK.02.02.1.2.10.21.414+TAHUN+2021/2021/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:28:21.847116+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1309/HK.02.02.1.2.10.21.414+TAHUN+2021/2021/Penetapan%20Informatorium%20Obat%20Corona%20Virus%20Disease%202019%20(COVID-19)%20di%20Indonesia%20Edisi%203
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:28:28 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1267/HK.02.01.1.2.06.21.234,,,,,2026-11-14T06:32:27.779408+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1267/HK.02.01.1.2.06.21.234
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1267/HK.02.01.1.2.06.21.234"", waiting until ""domcontentloaded""
+"
+,Perubahan Atas Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor HK.02.02.1.2.11.20.1126 Tahun 2020 tentang Petunjuk Teknis Pelaksanaan Persetujuan Penggunaan Darurat (Emergency Use Authorization),Keputusan Kepala BPOM,HK.02.01.1.2.06.21.234,2021,Berlaku,3 Jun 2021,-,https://jdih.pom.go.id/view/slide/1267/HK.02.01.1.2.06.21.234+/2021/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:32:32.971928+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1267/HK.02.01.1.2.06.21.234+/2021/Perubahan%20Atas%20Keputusan%20Kepala%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%20HK.02.02.1.2.11.20.1126%20Tahun%202020%20tentang%20Petunjuk%20Teknis%20Pelaksanaan%20Persetujuan%20Penggunaan%20Darurat%20(Emergency%20Use%20Authorization)
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:32:49 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1271/HK.02.02.4.41.06.21.20,,,,,2026-11-14T06:34:13.301742+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1271/HK.02.02.4.41.06.21.20
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1271/HK.02.02.4.41.06.21.20"", waiting until ""domcontentloaded""
+"
+,"Petunjuk Teknis Pelaksanaan Pengawasan Sarana Produksi dan Distribusi Obat Tradisional, Obat Kuasi, Suplemen Kesehatan, dan Kosmetika Selama Masa Pandemi Corona Virus Disease 2019 (COVID-19)",Keputusan Eselon I BPOM,HK.02.02.4.41.06.21.20,2021,Tidak Berlaku Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023 Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023 Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023 Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023,22 Jun 2021,-,https://jdih.pom.go.id/view/slide/1271/HK.02.02.4.41.06.21.20+/2021/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:34:20.199766+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID | Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID | Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID | Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1271/HK.02.02.4.41.06.21.20+/2021/Petunjuk%20Teknis%20Pelaksanaan%20Pengawasan%20Sarana%20Produksi%20dan%20Distribusi%20Obat%20Tradisional
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:34:37 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1247/HK.02.02.1.2.03.21.126,,,,,2026-11-14T06:41:23.814645+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1247/HK.02.02.1.2.03.21.126
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1247/HK.02.02.1.2.03.21.126"", waiting until ""domcontentloaded""
+"
+,Cipta kerja,Undang-Undang,11,2020,Tidak Berlaku,2 Nov 2020,2 Nov 2020,https://jdih.pom.go.id/view/slide/1169/11/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:45:03.010125+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,No valid PDF downloaded; PDF larger than configured maximum
+,Uraian Fungsi Organisasi Jabatan Pimpinan Tinggi Pratama dan Tugas Koordinator Jabatan Fungsional di Lingkungan Badan Pengawas Obat dan Makanan,Keputusan Kepala BPOM,HK.02.02.1.2.12.20.1149,2020,Berlaku,4 Des 2020,-,https://jdih.pom.go.id/view/slide/1217/HK.02.02.1.2.12.20.1149/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:46:39.736642+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,No valid PDF downloaded; PDF larger than configured maximum
+,,,,,,,,https://jdih.pom.go.id/view/slide/1214/M.HH-04.TI.06.02,,,,,2026-11-14T06:50:32.210407+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1214/M.HH-04.TI.06.02
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1214/M.HH-04.TI.06.02"", waiting until ""domcontentloaded""
+"
+,Penetapan Anggota Jaringan Dokumentasi dan Informasi Hukum Nasional yang Terintegrasi dengan Portal JDIHN.GO.ID Tahun 2020,Keputusan Menteri Hukum dan HAM,M.HH-04.TI.06.02,2020,Berlaku,15 Okt 2020,-,https://jdih.pom.go.id/view/slide/1214/M.HH-04.TI.06.02+/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:50:34.428676+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1214/M.HH-04.TI.06.02+/2020/Penetapan%20Anggota%20Jaringan%20Dokumentasi%20dan%20Informasi%20Hukum%20Nasional%20yang%20Terintegrasi%20dengan%20Portal%20JDIHN.GO.ID%20Tahun%202020
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:50:38 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1173/HK.02.02.1.2.08.20.23,,,,,2026-11-14T06:56:47.212229+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1173/HK.02.02.1.2.08.20.23
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1173/HK.02.02.1.2.08.20.23"", waiting until ""domcontentloaded""
+"
+,Farmakope Edisi VI Kementerian Kesehatan Republik Indonesia,Keputusan Menteri Kesehatan,HK.01.07/MENKES/626/2020,2020,Berlaku,1 Sep 2020,1 Sep 2020,https://jdih.pom.go.id/view/slide/1185/HK.01.07%7CMENKES%7C626%7C2020/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:57:54.475633+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1185/HK.01.07%7CMENKES%7C626%7C2020/2020/Farmakope%20Edisi%20VI%20Kementerian%20Kesehatan%20Republik%20Indonesia
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:57:59 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Penetapan Pedoman Pelayanan Publik dan Pengawasan Obat Selama Pandemi Covid-19,Keputusan Kepala BPOM,HK.02.01.1.2.08.20.338,2020,Tidak Berlaku Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023,12 Agu 2020,12 Agu 2020,https://jdih.pom.go.id/view/slide/1200/HK.02.01.1.2.08.20.338/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T06:59:30.788378+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1200/HK.02.01.1.2.08.20.338/2020/Penetapan%20Pedoman%20Pelayanan%20Publik%20dan%20Pengawasan%20Obat%20Selama%20Pandemi%20Covid-19
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 06:59:35 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Pedoman Pencegahan dan Pengendalian COVID-19,Keputusan Menteri Kesehatan,HK.01.07/MENKES/413/2020,2020,Berlaku,13 Jul 2020,-,https://jdih.pom.go.id/view/slide/1209/HK.01.07%7CMENKES%7C413%7C2020/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:06:31.453288+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1209/HK.01.07%7CMENKES%7C413%7C2020/2020/Pedoman%20Pencegahan%20dan%20Pengendalian%20COVID-19
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:06:35 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2020 tentang Bahan Tambahan Pangan Perisa,Peraturan Badan Pengawas Obat dan Makanan,13,2020,Berlaku Diubah Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 11 Tahun 2021 Tentang Perubahan Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 13 Tahun 2020 tentang Bahan Tambahan Pangan Perisa Nomor 11 Tahun 2021 Mencabut Persyaratan Penggunaan Bahan Tambahan Pangan Perisa Nomor 22 Tahun 2016,30 Jun 2020,2 Jul 2020,https://jdih.pom.go.id/view/slide/1119/13/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:11:31.938460+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Mencabut Peraturan Kepala Badan Pengawas Obat dan Makanan Nomor 22 Tahun 2016 tentang Persyaratan Penggunaan Bahan Tambahan Pangan Perisa Status: Berlaku Diubah Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 11 Tahun 2021  | Mencabut Persyaratan Penggunaan Bahan Tambahan Pangan Perisa Nomor 22 Tahun 2016 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang Hukum: Hukum Kesehatan Jumlah Unduhan: 23.790              Kali Produk Terkait : Perat,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1119/13/2020/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%2013%20Tahun%202020%20tentang%20Bahan%20Tambahan%20Pangan%20Perisa
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:11:36 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,JEJARING LABORATORIUM PEMERIKSAAN CORONAVIRUS DISEASE 2019 (COVID-19),Keputusan Menteri Kesehatan,HK.01.07/MENKES/405/2020,2020,Berlaku,1 Jul 2020,-,https://jdih.pom.go.id/view/slide/1211/HK.01.07%7CMENKES%7C405%7C2020/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:17:08.971776+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,No valid PDF downloaded; Link does not serve a PDF (could be viewer/login/error)
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2020 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2020-2024,Peraturan Badan Pengawas Obat dan Makanan,9,2020,Tidak Berlaku Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 28 Tahun 2025 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2025-2029 Nomor 28 Tahun 2025,30 Apr 2020,5 Mei 2020,https://jdih.pom.go.id/view/slide/860/9/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:17:48.737549+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 28 Tahun 2025 tentang Rencana Strategis Badan Pengawas Obat dan Makanan Tahun 2025-2029  Nomor 28 Tahun 2025 Bahasa : Indonesia Lokasi : Biro Hukum dan Organisasi Bidang H,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/860/9/2020/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%209%20Tahun%202020%20tentang%20Rencana%20Strategis%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Tahun%202020-2024
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:18:23 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Pelaksanaan KIE sebagai Dukungan dan Peran BPOM dalam Pencegahan Penyebaran COVID-19,Surat Edaran,HM.11.02.2.25.03.20.22,2020,Berlaku,18 Mar 2020,18 Mar 2020,https://jdih.pom.go.id/view/slide/1174/HM.11.02.2.25.03.20.22/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:21:59.342188+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1174/HM.11.02.2.25.03.20.22/2020/Pelaksanaan%20KIE%20sebagai%20Dukungan%20dan%20Peran%20BPOM%20dalam%20Pencegahan%20Penyebaran%20COVID-19
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:23:28 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Satuan Tugas Pencegahan dan Penanggulangan Penyebaran COVID-19 Badan Pengawas Obat dan Makanan,Keputusan Kepala BPOM,HK.02.02.1.2.03.20.122,2020,Tidak Berlaku Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID-19) di Indonesia Nomor 410 Tahun 2023,21 Mar 2020,21 Mar 2020,https://jdih.pom.go.id/view/slide/1175/HK.02.02.1.2.03.20.122/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:23:46.587251+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 410 Tahun 2023 tentang Pencabutan Keputusan Kepala Badan Pengawas Obat dan Makanan sebagai Tindak Lanjut Atas Pengakhiran Status Pandemi Corona Virus Disease (COVID,No valid PDF downloaded; Link does not serve a PDF (could be viewer/login/error)
+,,,,,,,,https://jdih.pom.go.id/view/slide/1206/53/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:24:26.769845+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1206/53/2020/c92a10324374fac681719d63979d00fe"", waiting until ""domcontentloaded""
+"
+,PEDOMAN PENCEGAHAN DAN PENGENDALIAN CORONAVIRUS DISEASE 2019 (COVID-19),Keputusan Menteri Kesehatan,HK.01.07/MENKES/247/2020,2020,Tidak Berlaku,9 Apr 2020,-,https://jdih.pom.go.id/view/slide/1210/HK.01.07%7CMENKES%7C247%7C2020/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:25:58.830643+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/1210/HK.01.07%7CMENKES%7C247%7C2020/2020/PEDOMAN%20PENCEGAHAN%20DAN%20PENGENDALIAN%20CORONAVIRUS%20DISEASE%202019%20(COVID-19)
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:26:31 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,Peraturan Badan Pengawas Obat dan Makanan Nomor 6 Tahun 2020 tentang Perubahan Atas Peraturan Badan Pengawas Obat dan Makanan Nomor 9 Tahun 2019 Tentang Pedoman Teknis Cara Distribusi Obat Yang Baik,Peraturan Badan Pengawas Obat dan Makanan,6,2020,Tidak Berlaku Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik Nomor 20 Tahun 2025 Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik Nomor 20 Tahun 2025 Mengubah Pedoman Teknis Cara Distribusi Obat Yang Baik Nomor 9 Tahun 2019 Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik Nomor 20 Tahun 2025,9 Mar 2020,10 Mar 2020,https://jdih.pom.go.id/view/slide/863/6/2020/c92a10324374fac681719d63979d00fe,,,,,2026-11-14T07:28:32.941170+00:00,"Public legal document; verify reuse terms, attribution and exclusions",Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik Nomor 20 Tahun 2025 Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar | Mengubah Pedoman Teknis Cara Distribusi Obat Yang Baik Nomor 9 Tahun 2019 Dicabut Oleh Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2025 tentang Standar Cara Distribusi Obat yang Baik Nomor 20 Tahun 2025 Bahasa : Ind,"APIRequestContext.get: Timeout 90000ms exceeded.
+Call log:
+  - → GET https://jdih.pom.go.id/download/rule/863/6/2020/Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%206%20Tahun%202020%20tentang%20Perubahan%20Atas%20Peraturan%20Badan%20Pengawas%20Obat%20dan%20Makanan%20Nomor%209%20Tahun%202019%20Tentang%20Pedoman%20Teknis%20Cara%20Distribusi%20Obat%20Yang%20Baik
+    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: WWWPOMGOID=njorjcusrid3gju9utsnqdafhu
+  - ← 200 OK
+    - date: Sat, 14 Nov 2026 07:28:36 GMT
+    - transfer-encoding: chunked
+    - connection: keep-alive
+    - expires: 0
+    - cache-control: must-revalidate, post-check=0, pre-check=0
+    - pragma: public
+    - x-frame-options: SAMEORIGIN
+    - x-xss-protection: 1; mode=block
+    - strict-transport-security: max-age=63072000;includeSubDomains;preload, max-age=31536000; includeSubDomains; preload
+    - referrer-policy: no-referrer-when-downgrade
+    - permissions-policy: accelerometer=(),autoplay=(),camera=(),encrypted-media=(),fullscreen=,geolocation=,gyroscope=(),interest-cohort=()
+    - content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'
+    - vary: Accept-Encoding
+    - content-encoding: gzip
+    - server: OM-CDN
+    - x-om-cache: BYPASS
+"
+,,,,,,,,https://jdih.pom.go.id/view/slide/1162/HK.02.02.1.02.20.66,,,,,2026-11-14T07:30:53.033049+00:00,"Public legal document; verify reuse terms, attribution and exclusions",,"Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://jdih.pom.go.id/view/slide/1162/HK.02.02.1.02.20.66
+Call log:
+  - navigating to ""https://jdih.pom.go.id/view/slide/1162/HK.02.02.1.02.20.66"", waiting until ""domcontentloaded""
+"
