@@ -79,11 +79,14 @@ python scripts/step2_qdrant_check/detect_embedder.py
 Hasil terverifikasi: koleksi `bpom_regulations` berisi **31.365 chunk** dengan embedder `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dim, plain text).
 
 ### Step 3 — Manifests, Validity Table & Local BM25 *(Ongoing)*
+> **Catatan:**  
+> File index BM25 (`data/indexes/bm25_*.pkl`, ukuran ~40–93 MB) sengaja di-ignore dari Git agar repo tetap ringan.Cukup `git pull` (karena `data/manifests/documents.jsonl` sudah ada di Git) lalu jalankan perintah di bawah, index otomatis terbuat di laptop masing-masing dalam ~8–30 detik:
+
 ```bash
 # 1. Kunci corpus_manifest_v1.json & bangun validity.csv (deteksi anomali tanggal + relasi pencabutan)
 python scripts/step3_manifests_and_bm25/build_manifests.py
 
-# 2. Bangun 3 varian index BM25 lokal (untuk B3-B6 & Ablation A1/A2) + smoke test
+# 2. Bangun index BM25 lokal di laptopmu (default `fixed` ~8 detik; atau tambah `heading hierarchical` untuk A1)
 python scripts/step3_manifests_and_bm25/build_bm25.py --strategies fixed heading hierarchical
 ```
 
