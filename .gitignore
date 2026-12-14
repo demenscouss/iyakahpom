@@ -220,12 +220,14 @@ __marimo__/
 .streamlit/secrets.tomleep
 .streamlit/secrets.toml
 
-# Extracted plain text files (extract.py)
-# Raw binary PDF 
+# Raw binary PDF & extracted plain text files
 data/raw_pdf/*
 !data/raw_pdf/.gitkeep
-
-# Extracted plain text files 
 data/extracted_text/*
 !data/extracted_text/.gitkeep
+
+# BPOMCheck generated indexes & heavy local artifacts
+data/indexes/
+adapters/
+runs/*/checkpoints/
 

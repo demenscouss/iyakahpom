@@ -1,7 +1,7 @@
 import csv,hashlib,json,re
 from pathlib import Path
 import pymupdf
-R=Path(__file__).resolve().parents[1];D=R/'data';T=D/'extracted_text';T.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[2];D=R/'data';T=D/'extracted_text';T.mkdir(exist_ok=True)
 rows=list(csv.DictReader(open(D/'manifests/source_register.csv',encoding='utf-8-sig')))
 statuses=[]
 with (D/'manifests/documents.jsonl').open('w',encoding='utf-8') as out:

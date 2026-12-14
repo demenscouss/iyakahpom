@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright
 
 BASE='https://jdih.pom.go.id'
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'data'; RAW=DATA/'raw_pdf'; LOG=DATA/'logs'; MAN=DATA/'manifests'
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 FIELDS=['document_id','title','jenis','nomor','tahun','status_portal','tanggal_disahkan','tanggal_diundangkan','detail_url','pdf_url','filename','sha256','bytes','collected_utc','license_note','relations','error']

@@ -1,7 +1,7 @@
 import csv,json,sys
 from collections import Counter
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];m=R/'data/manifests'
+R=Path(__file__).resolve().parents[2];m=R/'data/manifests'
 rows=list(csv.DictReader(open(m/'source_register.csv',encoding='utf-8-sig')))
 a=list(csv.DictReader(open(m/'extraction_audit.csv',encoding='utf-8-sig')))
 valid=[r for r in a if r.get('extraction_status')=='success']
