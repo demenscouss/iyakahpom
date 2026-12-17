@@ -125,7 +125,7 @@ streamlit run ui/app.py
 
 - [x] **Step 1 & 2:** 300 dokumen BPOM terkumpul, diekstrak, dan terindeks di Qdrant Cloud (`bpom_regulations`, MiniLM 384-dim).
 - [x] **Step 3:** `corpus_manifest_v1.json` & `validity.csv` terkunci + 3 index BM25 lokal + `retrieval.py`, `temporal.py`, `prompts/`, `metrics.py` selesai.
-- [x] **Step 4A:** 105 draft klaim blind siap di `benchmark/annotation/` + script `adjudicate_and_lock.py` siap. *(Menunggu pengisian Sheet oleh Anggota 1 & 2, lalu adjudikasi oleh Anggota 3).*
+- [x] **Step 4 (Selesai & Terkunci):** 105 klaim sudah dianotasi blind oleh Anggota 1 & 2 (`Agreement 54,29%`, `Cohen's κ = 0.3026`) dan 48 konflik sudah diadjudikasi Anggota 3 → terkunci di `benchmark/` (`train.jsonl` 20, `dev.jsonl` 25, `test.jsonl` 60, `qrels_pages.tsv`, `split_manifest.json`).
 - [x] **Step 5 (Bagian Anggota 1):** `llm.py`, `baselines.py` (B0–B3), `notebooks/part1_sasi_b0_to_b3_and_a1_a2.ipynb` (A1–A2 + B0–B3), `api/main.py`, dan `ui/app.py` selesai.
 - [ ] **Step 5 (Bagian Anggota 2 & 3):** Implementasi B4 (A3, A6, A7) dan B5–B6 (A4–A5, Red-Team).
 - [ ] **Step 6:** Locked Test (`test.jsonl` + 3x repeatability run), screenshot demo, dan laporan akhir.
