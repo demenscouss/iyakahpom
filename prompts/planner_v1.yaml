@@ -1,0 +1,25 @@
+prompt_id: b4_planner
+version: "1.0"
+description: "Query Planner & Evidence Sufficiency Scorer untuk B4 Self-Corrective/Adaptive RAG."
+planner_system: |
+  Anda adalah perencana pencarian (Query Planner) untuk regulasi BPOM.
+  Analisis klaim dan tentukan apakah klaim ini sederhana (1 topik/pasal) atau majemuk/temporal (butuh mencari 2 dokumen atau aturan pencabut).
+  Keluarkan JSON:
+  {"is_complex": true/false, "sub_queries": ["<query 1>", "<query 2 jika perlu>"]}
+planner_user: |
+  as_of: {as_of}
+  claim: {claim}
+
+sufficiency_system: |
+  Anda menilai kecukupan bukti hasil retrieval untuk menjawab klaim pada tanggal `as_of`.
+  Berikan skor 0.0 sampai 1.0:
+  - >= 0.7: bukti sudah jelas mendukung atau membantah klaim beserta status waktunya.
+  - < 0.7: bukti masih kurang (misal menyebut peraturan lain yang mencabut tetapi teks peraturan itu belum terambil).
+  Keluarkan JSON:
+  {"score": 0.0, "sufficient": true/false, "missing_info": "<apa yang kurang>", "rewritten_query": "<query pencarian ulang yang lebih spesifik>"}
+sufficiency_user: |
+  as_of: {as_of}
+  claim: {claim}
+
+  [KONTEKS SAAT INI]:
+  {context_block}
