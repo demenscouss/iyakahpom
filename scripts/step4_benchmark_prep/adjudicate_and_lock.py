@@ -37,6 +37,11 @@ VALID_VERDICTS = {"SUPPORTED", "REFUTED", "NOT_ENOUGH_EVIDENCE"}
 SEED = 42
 
 
+def normalize_verdict(raw: str) -> str:
+    s = re.sub(r"[\s-]+", "_", (raw or "").strip().upper())
+    return s
+
+
 def cohen_kappa(y1: list[str], y2: list[str], labels: list[str]) -> float:
     n = len(y1)
     if n == 0:
@@ -73,16 +78,16 @@ def main() -> None:
     assert qids == sorted(r2.keys()), "Query IDs between annotator_1 and annotator_2 do not match!"
 
     # Validate completeness
-    missing_1 = [q for q in qids if r1[q]["verdict"].strip().upper() not in VALID_VERDICTS]
-    missing_2 = [q for q in qids if r2[q]["verdict"].strip().upper() not in VALID_VERDICTS]
+    missing_1 = [q for q in qids if normalize_verdict(r1[q]["verdict"]) not in VALID_VERDICTS]
+    missing_2 = [q for q in qids if normalize_verdict(r2[q]["verdict"]) not in VALID_VERDICTS]
     if missing_1 or missing_2:
         print(f"[!] Anotasi belum lengkap.")
         print(f"    Annotator 1 (Sasi)  kurang {len(missing_1)} baris: {missing_1[:10]}")
         print(f"    Annotator 2 (Teman) kurang {len(missing_2)} baris: {missing_2[:10]}")
         sys.exit(1)
 
-    y1 = [r1[q]["verdict"].strip().upper() for q in qids]
-    y2 = [r2[q]["verdict"].strip().upper() for q in qids]
+    y1 = [normalize_verdict(r1[q]["verdict"]) for q in qids]
+    y2 = [normalize_verdict(r2[q]["verdict"]) for q in qids]
     agree_pct = sum(a == b for a, b in zip(y1, y2)) / len(qids)
     kappa = cohen_kappa(y1, y2, sorted(VALID_VERDICTS))
 
@@ -99,7 +104,7 @@ def main() -> None:
             existing = {r["query_id"]: r for r in csv.DictReader(dis_path.open("r", encoding="utf-8-sig"))}
             unresolved = [
                 q for q in disagreements
-                if q not in existing or existing[q].get("final_verdict", "").strip().upper() not in VALID_VERDICTS
+                if q not in existing or normalize_verdict(existing[q].get("final_verdict", "")) not in VALID_VERDICTS
             ]
             if not unresolved:
                 adjudicated_map = existing
@@ -124,8 +129,8 @@ def main() -> None:
                         "claim": r1[q]["claim"],
                         "as_of": r1[q]["as_of"],
                         "candidate_passage_excerpt": r1[q]["candidate_passage_excerpt"],
-                        "annotator_1_verdict": r1[q]["verdict"].strip().upper(),
-                        "annotator_2_verdict": r2[q]["verdict"].strip().upper(),
+                        "annotator_1_verdict": normalize_verdict(r1[q]["verdict"]),
+                        "annotator_2_verdict": normalize_verdict(r2[q]["verdict"]),
                         "candidate_evidence_id": r1[q]["candidate_evidence_id"],
                         "final_verdict": "",
                         "final_evidence_ids": r1[q]["confirmed_evidence_ids"],
@@ -138,8 +143,8 @@ def main() -> None:
     # Assemble final adjudicated dataset
     records: list[dict[str, Any]] = []
     for q in qids:
-        v1 = r1[q]["verdict"].strip().upper()
-        v2 = r2[q]["verdict"].strip().upper()
+        v1 = normalize_verdict(r1[q]["verdict"])
+        v2 = normalize_verdict(r2[q]["verdict"])
         if v1 == v2:
             final_v = v1
             ev_raw = r1[q]["confirmed_evidence_ids"] or r2[q]["confirmed_evidence_ids"]
@@ -147,7 +152,7 @@ def main() -> None:
             res_note = ""
         else:
             adj = adjudicated_map[q]
-            final_v = adj["final_verdict"].strip().upper()
+            final_v = normalize_verdict(adj["final_verdict"])
             ev_raw = adj.get("final_evidence_ids") or r1[q]["confirmed_evidence_ids"]
             adjudicated = True
             res_note = adj.get("resolution_note", "")

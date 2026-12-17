@@ -1,0 +1,37 @@
+{
+  "locked_utc": "2026-12-17T11:46:14.343144+00:00",
+  "total_claims": 105,
+  "splits": {
+    "train": {
+      "count": 20,
+      "sha256": "7eae40086732c474c0fcf9fc269a5f7d0f2df6287eeea66877a141fdbffd8bf3"
+    },
+    "dev": {
+      "count": 25,
+      "sha256": "80adaf3e5b95e80bb63b09ca94744a42dfa113cc05a5ba648598a8cfb1533d17"
+    },
+    "test": {
+      "count": 60,
+      "sha256": "965b90a3f26828d2bbe4715dd22eeb34418003988b787567037817fec2b13593"
+    }
+  },
+  "qrels_sha256": "51129745c23067fd4e4225c67a6a70f54642fb9d22d6f0b603194bd51db7be3b",
+  "human_review": {
+    "raw_agreement": 0.5429,
+    "cohens_kappa": 0.3026,
+    "disagreements_count": 48,
+    "adjudicated": true
+  },
+  "verdict_distribution": {
+    "REFUTED": 32,
+    "NOT_ENOUGH_EVIDENCE": 33,
+    "SUPPORTED": 40
+  },
+  "slice_distribution": {
+    "easy_single_pasal": 30,
+    "temporal_conflict": 30,
+    "unanswerable_nei": 25,
+    "multi_hop": 20
+  },
+  "max_5gram_jaccard_traindev_vs_test": 0.6216
+}
