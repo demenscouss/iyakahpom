@@ -17,11 +17,11 @@ projek/
 │   ├── prompts.py                      # Loader Prompt Registry YAML + hash SHA-256
 │   ├── metrics.py                      # Evaluation Harness (Recall, nDCG, MRR, Macro-F1, Temporal Acc, Repeatability)
 │   ├── llm.py                          # Wrapper Qwen2.5-3B-Instruct 4-bit (+ opsional adapter LoRA) & JSON parser
-│   └── b4_adaptive.py                  # Pipeline B4 (Query Planner, Retry, Verifier + toggle A3/A6/A7)
+│   └── baselines.py                    # Runner B0, B1, B2, dan B3 (Anggota 1)
 │
 ├── prompts/                            # Prompt Registry berversi (YAML) untuk B0-B6 & Verifier
 ├── notebooks/                          # Notebook Google Colab (per pembagian anggota tim)
-│   └── part1_sasi_b4_and_ablations.ipynb
+│   └── part1_sasi_b0_to_b3_and_a1_a2.ipynb
 │
 ├── api/main.py                         # FastAPI server (/check, /health) + fallback & trace logger JSONL
 ├── ui/app.py                           # Streamlit UI untuk live demo
@@ -50,8 +50,8 @@ Agar nilai B0–B6 bisa dibandingkan secara ilmiah dan nggak bentrok di Git, sem
 
 | Anggota | Bagian Coding & Eksperimen | Tugas Review & Laporan |
 |---|---|---|
-| **Anggota 1 (Sasi)** | Fondasi bersama (`retrieval.py`, `temporal.py`, `prompts/`, `metrics.py`), **B4** + Ablation **A3, A6, A7**, **FastAPI + Streamlit UI** | **Annotator 1** (105 klaim) + gabung hasil & jalankan Locked Test final |
-| **Anggota 2** | **B0, B1, B2, B3** + Ablation **A1** (3 Chunking) & **A2** (Dense vs BM25 vs Hybrid vs Rerank) | **Annotator 2** (105 klaim, blind) + bagian Data, Anotasi, & B0–B3 |
+| **Anggota 1 (Sasi)** | Fondasi bersama (`retrieval.py`, `temporal.py`, `prompts/`, `metrics.py`), **B0, B1, B2, B3** + Ablation **A1 & A2**, **FastAPI + Streamlit UI** | **Annotator 1** (105 klaim) + gabung hasil & jalankan Locked Test final |
+| **Anggota 2** | **B4** (Self-Corrective RAG) + Ablation **A3, A6, A7** | **Annotator 2** (105 klaim, blind) + bagian Data, Anotasi, & B4 |
 | **Anggota 3** | **B5** (Fine-Tuning QLoRA), **B6** (Guarded Agentic LLM + 4 tools), Ablation **A4 & A5**, **Red-Team 20 kasus** | **Adjudicator** (wasit konflik anotasi) + bagian Fine-Tuning, Agent, & Keamanan |
 
 ### Aturan Ketat Saat Membuat Kode B0–B6
@@ -101,7 +101,7 @@ from bpomcheck.retrieval import BPOMRetriever
 from bpomcheck.prompts import PromptRegistry
 from bpomcheck.metrics import evaluate_predictions, load_jsonl
 ```
-Simpan hasil per 1 soal langsung ke `/content/drive/MyDrive/BPOMCheck/runs/<run_id>/outputs.jsonl` (lihat contoh lengkap auto-resume di `notebooks/part1_sasi_b4_and_ablations.ipynb`).
+Simpan hasil per 1 soal langsung ke `/content/drive/MyDrive/BPOMCheck/runs/<run_id>/outputs.jsonl` (lihat contoh lengkap auto-resume di `notebooks/part1_sasi_b0_to_b3_and_a1_a2.ipynb`).
 
 ---
 
@@ -126,6 +126,6 @@ streamlit run ui/app.py
 - [x] **Step 1 & 2:** 300 dokumen BPOM terkumpul, diekstrak, dan terindeks di Qdrant Cloud (`bpom_regulations`, MiniLM 384-dim).
 - [x] **Step 3:** `corpus_manifest_v1.json` & `validity.csv` terkunci + 3 index BM25 lokal + `retrieval.py`, `temporal.py`, `prompts/`, `metrics.py` selesai.
 - [x] **Step 4A:** 105 draft klaim blind siap di `benchmark/annotation/` + script `adjudicate_and_lock.py` siap. *(Menunggu pengisian Sheet oleh Anggota 1 & 2, lalu adjudikasi oleh Anggota 3).*
-- [x] **Step 5 (Bagian Anggota 1):** `llm.py`, `b4_adaptive.py`, `notebooks/part1_sasi_b4_and_ablations.ipynb`, `api/main.py`, dan `ui/app.py` selesai.
-- [ ] **Step 5 (Bagian Anggota 2 & 3):** Implementasi B0–B3 (A1–A2) dan B5–B6 (A4–A5, Red-Team).
+- [x] **Step 5 (Bagian Anggota 1):** `llm.py`, `baselines.py` (B0–B3), `notebooks/part1_sasi_b0_to_b3_and_a1_a2.ipynb` (A1–A2 + B0–B3), `api/main.py`, dan `ui/app.py` selesai.
+- [ ] **Step 5 (Bagian Anggota 2 & 3):** Implementasi B4 (A3, A6, A7) dan B5–B6 (A4–A5, Red-Team).
 - [ ] **Step 6:** Locked Test (`test.jsonl` + 3x repeatability run), screenshot demo, dan laporan akhir.
