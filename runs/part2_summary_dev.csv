@@ -1,0 +1,5 @@
+﻿config,accuracy,macro_f1,temporal_accuracy,citation_precision,evidence_recall,unsupported_claim_rate,false_confident_rate,false_refusal_rate,recall@10,ndcg@10,mean_total_tokens,latency_p50_ms,latency_p95_ms
+b4_dev,0.32,0.2111,0.2857,0.0,0.0,0.0,0.0,0.8889,0.5556,0.3829,8523.8,41627.11,107350.85
+a3_no_verifier_dev,0.2,0.1543,0.2857,0.0,0.0,0.2,0.4286,0.8889,0.5556,0.3829,6715.6,40419.2,78464.18
+a6_rigid_single_shot_dev,0.48,0.381,0.2857,0.1923,0.1667,0.0,0.1429,0.4444,0.5278,0.463,9069.0,53546.28,76720.92
+a7_budget_2k_dev,0.24,0.1333,0.1429,0.3333,0.0556,0.0,0.1429,0.9444,0.5278,0.4095,5960.4,37565.42,79138.32
