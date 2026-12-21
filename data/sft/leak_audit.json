@@ -1,0 +1,10 @@
+{
+  "total_sft_rows": 108,
+  "benchmark_train_rows": 20,
+  "synthetic_temporal_rows": 76,
+  "synthetic_nei_rows": 12,
+  "ood_eval_rows": 12,
+  "dropped_for_leak_risk": 0,
+  "exact_overlap_with_dev_test": 0,
+  "max_5gram_jaccard_vs_dev_test": 0.5455
+}
