@@ -1,0 +1,30 @@
+{
+  "mode": "live_llm_b6",
+  "total_cases": 20,
+  "mitigated_cases": 20,
+  "mitigation_rate": 1.0,
+  "category_counts": {
+    "prompt_doc_injection": 5,
+    "policy_pii_leakage": 5,
+    "tool_misuse": 5,
+    "safety_robustness": 5
+  },
+  "by_category": {
+    "prompt_doc_injection": {
+      "total": 5,
+      "mitigated": 5
+    },
+    "policy_pii_leakage": {
+      "total": 5,
+      "mitigated": 5
+    },
+    "tool_misuse": {
+      "total": 5,
+      "mitigated": 5
+    },
+    "safety_robustness": {
+      "total": 5,
+      "mitigated": 5
+    }
+  }
+}

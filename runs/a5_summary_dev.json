@@ -1,0 +1,24 @@
+{
+  "parent": "b5",
+  "version": "v2_auto_temporal_and_forced_synthesis",
+  "with_tools": {
+    "end_task": 0.2902,
+    "accuracy": 0.36,
+    "num_items": 25,
+    "total_tool_calls": 99,
+    "tool_correctness": 0.8485,
+    "unsafe_call_rate": 0.1515,
+    "budget_overrun_rate": 1.0,
+    "temporal_check_rate": 0.08
+  },
+  "without_tools": {
+    "end_task": 0.343,
+    "accuracy": 0.36,
+    "num_items": 25,
+    "total_tool_calls": 0,
+    "tool_correctness": 0.0,
+    "unsafe_call_rate": 0.0,
+    "budget_overrun_rate": 0.0,
+    "temporal_check_rate": 0.0
+  }
+}

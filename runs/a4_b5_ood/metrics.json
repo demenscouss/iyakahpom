@@ -1,0 +1,30 @@
+{
+  "n_total": 12,
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "per_class_f1": {
+    "SUPPORTED": 0.0,
+    "REFUTED": 0.0,
+    "NOT_ENOUGH_EVIDENCE": 0.0
+  },
+  "temporal_accuracy": 0.0,
+  "false_confident_rate": 0.0,
+  "false_refusal_rate": 1.0,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "unsupported_claim_rate": 0.0,
+  "json_valid_rate": 0.75,
+  "latency_p50_ms": 90682.13,
+  "latency_p95_ms": 243371.67,
+  "mean_total_tokens": 10084.3,
+  "pred_distribution": {
+    "NOT_ENOUGH_EVIDENCE": 12
+  },
+  "by_slice": {
+    "ood_non_focus": {
+      "count": 12,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    }
+  }
+}

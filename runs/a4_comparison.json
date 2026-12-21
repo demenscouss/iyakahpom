@@ -1,0 +1,17 @@
+{
+  "b4_no_adapter_dev": {
+    "macro_f1": 0.2111,
+    "accuracy": 0.32,
+    "false_refusal_rate": 0.8889
+  },
+  "b5_qlora_dev": {
+    "macro_f1": 0.3506,
+    "accuracy": 0.44,
+    "false_refusal_rate": 0.7222
+  },
+  "b5_qlora_ood": {
+    "macro_f1": 0.0,
+    "accuracy": 0.0
+  },
+  "selected_parent_for_b6": "b5"
+}

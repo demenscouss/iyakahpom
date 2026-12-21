@@ -1,0 +1,47 @@
+{
+  "n_total": 25,
+  "accuracy": 0.36,
+  "macro_f1": 0.343,
+  "per_class_f1": {
+    "SUPPORTED": 0.4545,
+    "REFUTED": 0.3077,
+    "NOT_ENOUGH_EVIDENCE": 0.2667
+  },
+  "temporal_accuracy": 0.1429,
+  "false_confident_rate": 0.7143,
+  "false_refusal_rate": 0.3333,
+  "citation_precision": 0.4118,
+  "evidence_recall": 0.3611,
+  "unsupported_claim_rate": 0.1176,
+  "json_valid_rate": 1.0,
+  "latency_p50_ms": 55931.81,
+  "latency_p95_ms": 76347.2,
+  "mean_total_tokens": 2819.3,
+  "pred_distribution": {
+    "SUPPORTED": 12,
+    "REFUTED": 5,
+    "NOT_ENOUGH_EVIDENCE": 8
+  },
+  "by_slice": {
+    "easy_single_pasal": {
+      "count": 7,
+      "accuracy": 0.4286,
+      "macro_f1": 0.2
+    },
+    "multi_hop": {
+      "count": 5,
+      "accuracy": 0.6,
+      "macro_f1": 0.5
+    },
+    "temporal_conflict": {
+      "count": 7,
+      "accuracy": 0.1429,
+      "macro_f1": 0.0952
+    },
+    "unanswerable_nei": {
+      "count": 6,
+      "accuracy": 0.3333,
+      "macro_f1": 0.1667
+    }
+  }
+}
