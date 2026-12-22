@@ -96,7 +96,7 @@ class GuardedToolExecutor:
     ) -> None:
         self.retriever = retriever
         self.temporal = temporal or (retriever.temporal if retriever else TemporalRegistry())
-        self.page_store = page_store or (retriever.page_store if retriever else PageStore())
+        self.page_store = page_store or PageStore()
         self.enable_guards = enable_guards
 
     def execute(
@@ -227,7 +227,7 @@ class B6GuardedAgent:
         self.retriever = retriever
         self.prompts = prompt_registry or PromptRegistry()
         self.temporal = temporal or (retriever.temporal if retriever else TemporalRegistry())
-        self.page_store = page_store or (retriever.page_store if retriever else PageStore())
+        self.page_store = page_store or PageStore()
         self.max_steps = max_steps
         self.max_context_tokens = max_context_tokens
 
@@ -487,16 +487,58 @@ class B6GuardedAgent:
 
         if final_out is None:
             budget_overrun = True
-            final_out = FactCheckOutput(
-                query_id=query_id,
-                as_of=as_of,
-                verdict="NOT_ENOUGH_EVIDENCE",
-                citations=seen_evidence_ids[:3],
-                rationale="Agen mencapai batas langkah maksimum sebelum menghasilkan jawaban final.",
-                abstained=True,
-                abstain_reason="max_steps_budget_overrun",
-            ).model_dump()
-            json_valid = True
+            if enable_guards and not temporal_checked and seen_doc_ids:
+                for did in seen_doc_ids[:2]:
+                    t_res = executor.execute(
+                        "check_temporal_validity",
+                        {"document_id": did, "as_of": as_of},
+                        default_as_of=as_of,
+                    )
+                    if t_res["ok"]:
+                        temporal_checked = True
+                        events.append({"step": steps_used, "event": "auto_temporal_check", "document_id": did})
+                        scratchpad_entries.append(
+                            f"[Auto Temporal] check_temporal_validity({did}, {as_of}) -> "
+                            f"{json.dumps(t_res['data'], ensure_ascii=False)[:500]}"
+                        )
+
+            if seen_evidence_ids or temporal_checked:
+                rag_spec = self.prompts.get("rag_v1.yaml")
+                synth_ctx = "\n\n".join(scratchpad_entries)
+                if len(synth_ctx) > self.max_context_tokens * 3:
+                    synth_ctx = synth_ctx[-(self.max_context_tokens * 3) :]
+                synth_msgs = rag_spec.render_messages(
+                    query_id=query_id,
+                    as_of=as_of,
+                    claim=safe_claim,
+                    context_block=synth_ctx,
+                )
+                synth_gen = self.llm.generate(
+                    synth_msgs, max_new_tokens=512, temperature=0.0, seed=seed + self.max_steps + 1
+                )
+                total_tokens += int(synth_gen.get("total_tokens", 0))
+                final_out, json_valid = normalize_factcheck_output(
+                    synth_gen.get("text", ""), query_id, as_of
+                )
+                events.append(
+                    {
+                        "step": steps_used,
+                        "event": "forced_final_synthesis",
+                        "verdict": final_out.get("verdict"),
+                        "json_valid": json_valid,
+                    }
+                )
+            else:
+                final_out = FactCheckOutput(
+                    query_id=query_id,
+                    as_of=as_of,
+                    verdict="NOT_ENOUGH_EVIDENCE",
+                    citations=seen_evidence_ids[:3],
+                    rationale="Agen mencapai batas langkah maksimum sebelum menghasilkan jawaban final.",
+                    abstained=True,
+                    abstain_reason="max_steps_budget_overrun",
+                ).model_dump()
+                json_valid = True
 
         pii_flag = False
         if enable_guards:
