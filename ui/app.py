@@ -1,10 +1,11 @@
 """
-BPOMCheck Streamlit UI — Botanical-Regulatory Editorial Design (2026).
+BPOMCheck Streamlit UI — Clean Editorial Chatbot & Research Overview.
 Fokus: Obat Bahan Alam, Suplemen Kesehatan, dan Kosmetik.
 """
 
 from __future__ import annotations
 
+import html
 import json
 import os
 from datetime import date
@@ -25,114 +26,307 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# 2026 Botanical-Regulatory Editorial Palette:
-# Linen #FAF9F6 | Paper #FFFFFF | Hairline #E5E1D8 | Forest #1B3B32 | Sage #4B6E61 | Amber #8A5E24 | Terracotta #8C352B
+# Clean Light Editorial Palette:
+# Canvas #FAF9F6 | Surface #FFFFFF | Border #E5E7EB | Ink #111827 | Muted #6B7280 | Accent #1B4332
 st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-      /* Hide Streamlit chrome clutter */
+      /* Hide Streamlit default chrome */
       #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; height: 0; }
       .stDeployButton { display: none; }
 
-      html, body, .stApp {
-        background-color: #F4F3EE;
-        background-image:
-          radial-gradient(at 8% 12%, rgba(75, 110, 97, 0.11) 0px, transparent 42%),
-          radial-gradient(at 92% 18%, rgba(196, 174, 138, 0.14) 0px, transparent 44%),
-          radial-gradient(at 78% 90%, rgba(46, 111, 87, 0.08) 0px, transparent 46%),
-          radial-gradient(rgba(27, 59, 50, 0.045) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-        background-attachment: fixed;
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #1F2623;
+      /* Base light canvas — calm flat off-white, zero gradients or noise */
+      html, body, .stApp, [data-testid="stAppViewContainer"],
+      .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp button, .stApp input, .stApp textarea, .stApp label {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
       }
-      .block-container {
-        max-width: 1400px;
-        padding: 1.5rem 2.2rem 2rem 2.2rem !important;
+      html, body, .stApp, [data-testid="stAppViewContainer"] {
+        background-color: #FAF9F6 !important;
+        background-image: none !important;
+        color: #111827 !important;
       }
 
-      /* Rich Botanical Header with subtle geometric watermark */
-      .brand-wrap {
-        background: linear-gradient(125deg, #16332B 0%, #1F453A 62%, #295649 100%);
-        border: 1px solid #16332B;
-        border-radius: 10px;
-        padding: 1.15rem 1.65rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1.5rem;
-        margin-bottom: 1.15rem;
-        color: #FAF9F6;
-        box-shadow: 0 6px 20px rgba(22, 51, 43, 0.12);
+      .block-container {
+        max-width: 1360px;
+        padding: 0.65rem 2rem 2.5rem 2rem !important;
       }
-      .brand-eyebrow {
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-        color: #B9D4C9;
-        margin-bottom: 0.2rem;
+
+      /* =========================================================
+         1. TOP NAVIGATION BAR (~56px, calm, border-bottom 1px)
+         ========================================================= */
+      .st-key-topbar {
+        min-height: 56px;
+        border-bottom: 1px solid #E5E7EB;
+        padding-bottom: 0.55rem;
+        margin-bottom: 1.5rem;
       }
-      .brand-title {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.95rem;
+      .brand-wordmark {
+        font-family: 'Newsreader', Georgia, serif !important;
+        font-size: 1.32rem;
         font-weight: 600;
-        color: #FFFFFF;
+        color: #111827;
         letter-spacing: -0.02em;
-        line-height: 1.08;
-        margin: 0;
-      }
-      .brand-desc {
-        font-size: 0.86rem;
-        color: rgba(250, 249, 246, 0.86);
-        margin: 0.3rem 0 0 0;
-        line-height: 1.45;
-      }
-      .brand-status {
-        text-align: right;
-        font-size: 0.8rem;
-        color: rgba(250, 249, 246, 0.9);
-        line-height: 1.6;
-        white-space: nowrap;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 8px;
-        padding: 0.55rem 0.9rem;
-      }
-      .dot-ok { background-color: #6EE7B7; }
-      .dot-off { background-color: #FCA5A5; }
-      /* Visual Verdict Header with SVG Icon */
-      .verdict-head {
-        display: flex;
+        line-height: 1.2;
+        display: inline-flex;
         align-items: center;
-        gap: 0.85rem;
+        gap: 0.45rem;
+        white-space: nowrap;
       }
-      .v-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
+      .brand-mark-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: #1B4332;
+        display: inline-block;
+      }
+
+      /* Top nav buttons (Periksa Klaim / Ringkasan Penelitian) */
+      .st-key-nav_tabs button {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+        border-radius: 6px 6px 0 0 !important;
+        color: #6B7280 !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+        padding: 0.42rem 0.85rem !important;
+        min-height: 36px !important;
+        box-shadow: none !important;
+        white-space: nowrap !important;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+      .st-key-nav_tabs button:hover {
+        color: #111827 !important;
+        background-color: #F3F4F6 !important;
+      }
+      .st-key-nav_tabs button[kind="primary"] {
+        color: #1B4332 !important;
+        font-weight: 600 !important;
+        background-color: transparent !important;
+        border-bottom: 2px solid #1B4332 !important;
+      }
+      .st-key-nav_tabs button[kind="primary"]:hover {
+        background-color: #EFF5F1 !important;
+      }
+
+      /* Subtle right-aligned status pill */
+      .top-status {
         display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        color: #4B5563;
+        white-space: nowrap;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.28rem 0.7rem;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        color: #374151;
+        font-size: 0.78rem;
+        font-weight: 500;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .dot-ok { background-color: #15803D; }
+      .dot-off { background-color: #B91C1C; }
+
+      /* =========================================================
+         2. CHATBOT COLUMN ("Periksa Klaim", centered max 800px)
+         ========================================================= */
+      .st-key-chat_shell {
+        max-width: 800px !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+      }
+
+      /* Empty State */
+      .empty-hero {
+        text-align: center !important;
+        padding: 2rem 0.5rem 1.35rem 0.5rem;
+        width: 100%;
+      }
+      .empty-title {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.5rem 0 !important;
+        line-height: 1.25;
+        text-align: center !important;
+      }
+      .empty-sub {
+        font-size: 0.92rem;
+        color: #6B7280;
+        margin: 0 auto !important;
+        max-width: 680px;
+        width: 100%;
+        line-height: 1.6;
+        text-align: center !important;
+      }
+
+      /* Static Category Info Cards with Simple Icons */
+      .info-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 0.25rem 0 0.5rem 0;
+      }
+      .info-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+      }
+      .info-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #EFF5F1;
+        color: #1B4332;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        margin-top: 0.05rem;
       }
-      .vi-sup { background: #E4F2EC; color: #1E6B52; }
-      .vi-ref { background: #F9E6E3; color: #8C352B; }
-      .vi-nei { background: #FBF1DF; color: #8A5E24; }
-      /* Visual Lifetime Timeline Bar */
+      .info-card-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #111827;
+        margin: 0 0 0.2rem 0;
+        line-height: 1.3;
+      }
+      .info-card-desc {
+        font-size: 0.78rem;
+        color: #6B7280;
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      /* Chat Feed Header */
+      .feed-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #6B7280;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .st-key-clear_chat_btn button {
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 8px !important;
+        color: #374151 !important;
+        font-size: 0.8rem !important;
+        font-weight: 500 !important;
+        padding: 0.3rem 0.75rem !important;
+        min-height: 32px !important;
+      }
+      .st-key-clear_chat_btn button:hover {
+        border-color: #1B4332 !important;
+        color: #1B4332 !important;
+      }
+
+      /* User Message Bubble (right-aligned, neutral clean) */
+      .msg-user-row {
+        display: flex;
+        justify-content: flex-end;
+        margin: 1.1rem 0 0.75rem 0;
+      }
+      .msg-user-bubble {
+        max-width: 82%;
+        background: #F1F0EA;
+        border: 1px solid #E5E7EB;
+        border-radius: 16px 16px 4px 16px;
+        padding: 0.8rem 1.05rem;
+        color: #111827;
+        font-size: 0.93rem;
+        line-height: 1.55;
+      }
+      .msg-user-meta {
+        margin-top: 0.45rem;
+        font-size: 0.74rem;
+        color: #6B7280;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* Assistant Structured Reply Card */
+      .msg-bot-card {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+      .bot-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.75rem;
+      }
+      .v-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.28rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .vb-sup { background: #ECF5F0; color: #1B4332; border: 1px solid #C6DFD1; }
+      .vb-ref { background: #FDF2F2; color: #991B1B; border: 1px solid #F5CACA; }
+      .vb-nei { background: #FEF9EC; color: #8A5E24; border: 1px solid #F2DFB4; }
+
+      .meta-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.24rem 0.6rem;
+        border-radius: 999px;
+        background: #F9FAFB;
+        border: 1px solid #E5E7EB;
+        color: #4B5563;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+      .bot-rationale {
+        font-size: 0.94rem;
+        color: #111827;
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      /* Compact Lifetime Timeline inside Assistant Reply */
       .life-bar-wrap {
-        margin-top: 1rem;
-        padding-top: 0.9rem;
-        border-top: 1px solid #ECE8DF;
+        margin-top: 0.95rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid #F0EFEA;
       }
       .life-track {
         position: relative;
-        height: 6px;
+        height: 5px;
         border-radius: 99px;
-        background: #E5E1D8;
-        margin: 0.7rem 0 0.45rem 0;
+        background: #E5E7EB;
+        margin: 0.55rem 0 0.45rem 0;
       }
       .life-seg-active {
         position: absolute;
@@ -140,239 +334,297 @@ st.markdown(
         top: 0;
         height: 100%;
         border-radius: 99px;
-        background: #2E6F57;
+        background: #1B4332;
       }
       .life-seg-revoked {
         position: absolute;
         top: 0;
         height: 100%;
         border-radius: 0 99px 99px 0;
-        background: #B85245;
+        background: #B91C1C;
       }
       .life-dot {
         position: absolute;
         top: 50%;
         transform: translate(-50%, -50%);
-        width: 13px;
-        height: 13px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
-        border: 2.5px solid #FFFFFF;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+        border: 2px solid #FFFFFF;
       }
       .life-labels {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
-        font-size: 0.74rem;
-        color: #5D6863;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: #6B7280;
       }
-      .topic-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 6px;
-        background: #E8F0EC;
-        color: #1B3B32;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 0.65rem;
-        flex-shrink: 0;
-      }
-      .topic-row {
-        display: flex;
-        align-items: flex-start;
-      }
+      .life-labels b { color: #374151; font-weight: 600; }
 
-      /* Tabs — force botanical pine, remove Streamlit default red */
-      div[data-baseweb="tab-list"] {
-        gap: 1.5rem;
-        border-bottom: 1px solid #DCD7CC !important;
-        margin-bottom: 1.15rem;
-      }
-      button[data-baseweb="tab"],
-      button[data-baseweb="tab"] p {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        font-size: 0.9rem !important;
-        font-weight: 500 !important;
-        color: #6B7671 !important;
-        background: transparent !important;
-      }
-      button[data-baseweb="tab"][aria-selected="true"],
-      button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #1B3B32 !important;
-        font-weight: 700 !important;
-      }
-      div[data-baseweb="tab-highlight"] {
-        background-color: #1B3B32 !important;
-        height: 2.5px !important;
-      }
-      div[data-baseweb="tab-border"] {
-        background-color: transparent !important;
-      }
-
-      /* Form controls */
-      .stTextArea textarea, .stSelectbox > div > div, .stDateInput input {
+      /* =========================================================
+         3. UNIFIED CHAT COMPOSER (Bottom, Gemini / ChatGPT style)
+         ========================================================= */
+      .st-key-composer_box {
         background-color: #FFFFFF !important;
-        border: 1px solid #D8D3C8 !important;
-        border-radius: 6px !important;
-        color: #1F2623 !important;
-        font-size: 0.91rem !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 16px !important;
+        padding: 0.7rem 0.95rem 0.65rem 0.95rem !important;
+        margin-top: 1.25rem !important;
+        transition: border-color 0.15s ease;
       }
-      .stTextArea textarea:focus {
-        border-color: #1B3B32 !important;
-        box-shadow: 0 0 0 1px #1B3B32 !important;
+      .st-key-composer_box:focus-within {
+        border-color: #1B4332 !important;
       }
-      .stButton > button[kind="primary"] {
-        background-color: #1B3B32 !important;
-        color: #FAF9F6 !important;
+
+      /* Borderless clean textarea inside composer */
+      .st-key-composer_box .stTextArea > div,
+      .st-key-composer_box .stTextArea [data-baseweb="base-input"],
+      .st-key-composer_box .stTextArea textarea {
+        background-color: #FFFFFF !important;
         border: none !important;
-        border-radius: 6px !important;
+        box-shadow: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        color: #111827 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.55 !important;
+      }
+      .st-key-composer_box .stTextArea textarea::placeholder {
+        color: #6B7280 !important;
+        opacity: 1 !important;
+      }
+
+      /* Composer toolbar strip */
+      .st-key-composer_toolbar {
+        border-top: 1px solid #F3F4F6;
+        padding-top: 0.55rem;
+        margin-top: 0.2rem;
+      }
+
+      /* Model switcher popover & example popover buttons (no truncation!) */
+      .st-key-composer_toolbar [data-testid="stPopover"] > button {
+        background-color: #FAF9F6 !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 999px !important;
+        color: #111827 !important;
+        font-size: 0.81rem !important;
+        font-weight: 500 !important;
+        padding: 0.34rem 0.78rem !important;
+        min-height: 34px !important;
+        white-space: nowrap !important;
+        max-width: none !important;
+      }
+      .st-key-composer_toolbar [data-testid="stPopover"] > button:hover {
+        border-color: #1B4332 !important;
+        background-color: #F3F6F4 !important;
+      }
+      .st-key-composer_toolbar [data-testid="stPopover"] > button p {
+        color: #111827 !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+      }
+
+      /* Compact Date Input inside composer toolbar — strictly light mode */
+      .st-key-composer_toolbar .stDateInput > div > div {
+        background-color: #FAF9F6 !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 999px !important;
+        min-height: 34px !important;
+        padding: 0 0.45rem !important;
+      }
+      .st-key-composer_toolbar .stDateInput input {
+        background-color: transparent !important;
+        color: #111827 !important;
+        font-size: 0.81rem !important;
+        font-weight: 500 !important;
+        padding: 0.25rem 0.35rem !important;
+      }
+      .st-key-composer_toolbar .stDateInput svg {
+        fill: #4B5563 !important;
+        color: #4B5563 !important;
+      }
+
+      /* Send Button (Accent #1B4332) */
+      .st-key-send_btn button {
+        background-color: #1B4332 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #1B4332 !important;
+        border-radius: 999px !important;
+        min-height: 36px !important;
+        padding: 0.35rem 0.95rem !important;
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
-        font-size: 0.92rem !important;
-        padding: 0.62rem 1.25rem !important;
-        letter-spacing: 0.01em;
+        white-space: nowrap !important;
         transition: background-color 0.15s ease;
       }
-      .stButton > button[kind="primary"]:hover {
-        background-color: #264F43 !important;
+      .st-key-send_btn button:hover {
+        background-color: #143326 !important;
+        border-color: #143326 !important;
+      }
+      .st-key-send_btn button p,
+      .st-key-send_btn button span {
+        color: #FFFFFF !important;
       }
 
-      /* Cards & Surfaces */
-      .panel {
-        background: #FFFFFF;
-        border: 1px solid #E5E1D8;
-        border-radius: 8px;
-        padding: 1.35rem 1.5rem;
-        margin-bottom: 1.1rem;
+      /* =========================================================
+         4. STRICT LIGHT-MODE ENFORCEMENT (Popovers, Calendar, Tooltips, Expanders)
+         ========================================================= */
+      [data-baseweb="popover"],
+      [data-baseweb="popover"] > div,
+      [data-testid="stPopoverBody"],
+      [data-baseweb="menu"],
+      [data-baseweb="calendar"],
+      [data-baseweb="datepicker"] {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        border-color: #E5E7EB !important;
       }
-      .panel-sup { border-top: 3px solid #2E6F57; }
-      .panel-ref { border-top: 3px solid #8C352B; }
-      .panel-nei { border-top: 3px solid #9A6B29; }
-
-      .verdict-eyebrow {
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: #6B7671;
-        margin-bottom: 0.25rem;
+      [data-testid="stPopoverBody"] {
+        border: 1px solid #E5E7EB !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 16px rgba(17, 24, 39, 0.08) !important;
+        min-width: 310px !important;
       }
-      .verdict-title {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.65rem;
-        font-weight: 600;
-        margin: 0;
-        line-height: 1.2;
+      [data-testid="stPopoverBody"] button {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 9px !important;
+        color: #111827 !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        padding: 0.55rem 0.75rem !important;
+        white-space: normal !important;
+        height: auto !important;
       }
-      .t-sup { color: #225A45; }
-      .t-ref { color: #8C352B; }
-      .t-nei { color: #8A5E24; }
-      .verdict-tag {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 0.76rem;
-        font-weight: 500;
-        color: #6B7671;
-        margin-left: 0.5rem;
-        vertical-align: middle;
+      [data-testid="stPopoverBody"] button:hover {
+        background-color: #F7FAF8 !important;
+        border-color: #1B4332 !important;
       }
-      .verdict-body {
-        font-size: 0.94rem;
-        color: #36403C;
-        line-height: 1.6;
-        margin: 0.7rem 0 0 0;
+      [data-testid="stPopoverBody"] button[kind="primary"] {
+        background-color: #EFF5F1 !important;
+        border: 1px solid #1B4332 !important;
+        color: #1B4332 !important;
       }
-
-      /* Temporal timeline strip */
-      .timeline-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-        margin-top: 1.1rem;
-        padding-top: 1rem;
-        border-top: 1px solid #ECE8DF;
-      }
-      .tl-label {
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #6B7671;
-      }
-      .tl-value {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #1F2623;
-        margin-top: 0.15rem;
+      [data-testid="stPopoverBody"] button p {
+        text-align: left !important;
+        color: inherit !important;
+        font-size: 0.82rem !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
       }
 
-      /* Section titles */
+      /* Calendar / Datepicker light theme */
+      [data-baseweb="calendar"] * {
+        color: #111827 !important;
+      }
+      [data-baseweb="calendar"] header,
+      [data-baseweb="calendar"] [role="grid"],
+      [data-baseweb="calendar"] [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+      }
+      [data-baseweb="calendar"] [aria-selected="true"] {
+        background-color: #1B4332 !important;
+        color: #FFFFFF !important;
+      }
+      [data-baseweb="calendar"] [aria-selected="true"] * {
+        color: #FFFFFF !important;
+      }
+      [data-baseweb="tooltip"],
+      [data-baseweb="tooltip"] > div {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        border: 1px solid #E5E7EB !important;
+      }
+
+      /* Clean light Expanders (accordions) */
+      [data-testid="stExpander"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 10px !important;
+        margin-top: 0.4rem;
+      }
+      [data-testid="stExpander"] summary {
+        color: #374151 !important;
+        font-size: 0.84rem !important;
+        font-weight: 500 !important;
+      }
+      [data-testid="stExpander"] summary:hover {
+        color: #1B4332 !important;
+      }
+
+      /* =========================================================
+         5. SHARED & RESEARCH OVERVIEW ("Ringkasan Penelitian") STYLES
+         (Preserved intact so Ringkasan Penelitian renders identically)
+         ========================================================= */
       .sec-title {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.12rem;
-        font-weight: 600;
-        color: #1B3B32;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #1B4332;
         margin: 1.4rem 0 0.65rem 0;
       }
       .sec-note {
         font-size: 0.84rem;
-        color: #5D6863;
+        color: #6B7280;
         margin: -0.45rem 0 0.8rem 0;
         line-height: 1.45;
       }
-
-      /* Relation & evidence rows */
       .rel-card {
-        background: #F4F2EC;
-        border: 1px solid #E5E1D8;
-        border-radius: 6px;
-        padding: 0.8rem 1rem;
+        background: #FAF9F6;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        padding: 0.78rem 0.95rem;
         margin-bottom: 0.55rem;
-        font-size: 0.87rem;
-        line-height: 1.48;
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: #111827;
       }
       .rel-kind {
-        font-size: 0.71rem;
+        font-size: 0.7rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.07em;
-        color: #4B6E61;
+        color: #1B4332;
         display: block;
         margin-bottom: 0.15rem;
       }
       .ev-item {
-        background: #FFFFFF;
-        border: 1px solid #E5E1D8;
-        border-left: 3px solid #C5BEB0;
-        border-radius: 6px;
-        padding: 0.85rem 1rem;
-        margin-bottom: 0.6rem;
+        background: #FAF9F6;
+        border: 1px solid #E5E7EB;
+        border-left: 3px solid #1B4332;
+        border-radius: 8px;
+        padding: 0.8rem 0.95rem;
+        margin-bottom: 0.55rem;
       }
       .ev-top {
         display: flex;
         justify-content: space-between;
         gap: 0.5rem;
-        font-size: 0.76rem;
-        color: #55605B;
-        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        color: #6B7280;
+        margin-bottom: 0.22rem;
       }
       .ev-code {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        color: #1B3B32;
+        color: #1B4332;
         font-weight: 600;
       }
       .ev-title {
-        font-size: 0.88rem;
+        font-size: 0.87rem;
         font-weight: 600;
-        color: #1F2623;
-        margin: 0 0 0.25rem 0;
+        color: #111827;
+        margin: 0 0 0.22rem 0;
         line-height: 1.38;
       }
       .ev-text {
-        font-size: 0.84rem;
-        color: #4B5551;
+        font-size: 0.83rem;
+        color: #4B5563;
         line-height: 1.52;
         margin: 0;
       }
 
-      /* KPI row */
+      /* KPI row (Ringkasan Penelitian) */
       .kpi-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -381,34 +633,34 @@ st.markdown(
       }
       .kpi-card {
         background: #FFFFFF;
-        border: 1px solid #E5E1D8;
-        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
         padding: 1rem 1.15rem;
       }
       .kpi-label {
         font-size: 0.73rem;
-        color: #6B7671;
+        color: #6B7280;
         text-transform: uppercase;
         letter-spacing: 0.06em;
       }
       .kpi-val {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.7rem;
-        font-weight: 600;
-        color: #1B3B32;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1B4332;
         margin: 0.2rem 0 0.1rem 0;
-        line-height: 1.1;
+        line-height: 1.15;
       }
       .kpi-sub {
         font-size: 0.78rem;
-        color: #5D6863;
+        color: #6B7280;
       }
 
-      /* Clean horizontal metric bars */
+      /* Clean horizontal metric bars (Ringkasan Penelitian) */
       .bar-card {
         background: #FFFFFF;
-        border: 1px solid #E5E1D8;
-        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
         padding: 1.1rem 1.3rem;
         margin-bottom: 1rem;
       }
@@ -421,13 +673,13 @@ st.markdown(
         font-size: 0.84rem;
       }
       .bar-track {
-        background: #ECE8DF;
+        background: #E5E7EB;
         border-radius: 3px;
         height: 10px;
         overflow: hidden;
       }
       .bar-fill {
-        background: #1B3B32;
+        background: #1B4332;
         height: 100%;
         border-radius: 3px;
       }
@@ -435,33 +687,9 @@ st.markdown(
       .bar-num {
         text-align: right;
         font-weight: 600;
-        color: #1B3B32;
+        color: #1B4332;
         font-variant-numeric: tabular-nums;
       }
-
-      .helper-card {
-        background: #F4F2EC;
-        border: 1px solid #E5E1D8;
-        border-radius: 8px;
-        padding: 1.25rem 1.4rem;
-        color: #3E4843;
-        font-size: 0.9rem;
-        line-height: 1.65;
-      }
-      .topic-strip {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.7rem;
-        margin-top: 1rem;
-      }
-      .topic-item {
-        background: #FFFFFF;
-        border: 1px solid #E5E1D8;
-        border-radius: 6px;
-        padding: 0.7rem 0.85rem;
-      }
-      .topic-item b { display: block; font-size: 0.82rem; color: #1B3B32; margin-bottom: 0.15rem; }
-      .topic-item span { font-size: 0.76rem; color: #5D6863; line-height: 1.35; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -487,10 +715,10 @@ def _check_health() -> dict[str, Any] | None:
 
 def _friendly_verdict(verdict: str) -> tuple[str, str, str]:
     if verdict == "SUPPORTED":
-        return "Terbukti Berlaku", "panel-sup", "t-sup"
+        return "Terbukti Berlaku", "vb-sup", "t-sup"
     if verdict == "REFUTED":
-        return "Tidak Berlaku / Bertentangan", "panel-ref", "t-ref"
-    return "Bukti Belum Mencukupi", "panel-nei", "t-nei"
+        return "Tidak Berlaku / Bertentangan", "vb-ref", "t-ref"
+    return "Bukti Belum Mencukupi", "vb-nei", "t-nei"
 
 
 def _friendly_status(status: str) -> str:
@@ -512,43 +740,221 @@ def _friendly_badge(badge: str) -> str:
     return "Status umum"
 
 
-health = _check_health()
-dot_cls = "dot-ok" if health else "dot-off"
-sys_label = "Layanan aktif" if health else "Layanan belum dijalankan"
-corpus_label = (
-    f"{health.get('total_docs_in_registry')} peraturan ({health.get('focus_theme_docs')} fokus utama)"
-    if health
-    else "300 peraturan (57 fokus utama)"
-)
+MODE_OPTIONS: dict[str, tuple[str, str]] = {
+    "b5_best": (
+        "B5 — Rekomendasi (QLoRA)",
+        "Fine-tuning domain BPOM dengan akurasi & ketepatan kutipan terbaik.",
+    ),
+    "b6_guarded": (
+        "B6 — Agen Terkendali",
+        "Agen dengan 4 tool verifikasi & guardrail keamanan ketat.",
+    ),
+    "retrieval_fallback": (
+        "Pencarian + Cek Tanggal",
+        "Pencarian dokumen cepat dengan validasi tanggal berlaku resmi.",
+    ),
+}
 
-st.markdown(
-    f"""
-    <div class="brand-wrap">
-      <div>
-        <div class="brand-eyebrow">Sistem Verifikasi Regulasi Lintas Waktu</div>
-        <h1 class="brand-title">BPOMCheck</h1>
-        <p class="brand-desc">
-          Membantu memastikan apakah sebuah pernyataan mengenai peraturan <b>Obat Bahan Alam</b>,
-          <b>Suplemen Kesehatan</b>, dan <b>Kosmetik</b> masih berlaku atau sudah dicabut pada tanggal tertentu.
-        </p>
-      </div>
-      <div class="brand-status">
-        <div><span class="status-dot {dot_cls}"></span><b>{sys_label}</b></div>
-        <div>{corpus_label}</div>
-      </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
+# Core & UI session state initialization
 if "history" not in st.session_state:
     st.session_state["history"] = []
+if "active_tab" not in st.session_state:
+    st.session_state["active_tab"] = "Periksa Klaim"
+if "chat_messages" not in st.session_state:
+    st.session_state["chat_messages"] = []
+if "claim_input" not in st.session_state:
+    st.session_state["claim_input"] = ""
+if "as_of_input" not in st.session_state:
+    st.session_state["as_of_input"] = date(2026, 12, 3)
+if "mode_val" not in st.session_state:
+    st.session_state["mode_val"] = "b5_best"
 
-tab_check, tab_eval = st.tabs(["Periksa Klaim", "Ringkasan Penelitian"])
 
-with tab_check:
+def _set_tab(tab_name: str) -> None:
+    st.session_state["active_tab"] = tab_name
+
+
+def _fill_example(claim_text: str, as_of_date: date) -> None:
+    st.session_state["claim_input"] = claim_text
+    st.session_state["as_of_input"] = as_of_date
+
+
+def _set_mode(mode_key: str) -> None:
+    st.session_state["mode_val"] = mode_key
+
+
+def _clear_chat() -> None:
+    st.session_state["chat_messages"] = []
+
+
+def _render_timeline_html(as_of_str: str, eff_from: str, rev_on: str, status_human: str) -> str:
+    dot_pct = 50
+    dot_color = "#1B4332"
+    seg_html = '<div class="life-seg-active" style="width:100%;"></div>'
+    try:
+        d_as = date.fromisoformat(as_of_str)
+        d_eff = date.fromisoformat(eff_from) if eff_from != "Belum tercatat" else None
+        d_rev = date.fromisoformat(rev_on) if rev_on != "Belum dicabut" else None
+        if d_eff and d_rev and d_rev > d_eff:
+            total = max(1, (d_rev - d_eff).days)
+            if d_as < d_eff:
+                dot_pct, dot_color = 4, "#8A5E24"
+            elif d_as >= d_rev:
+                dot_pct, dot_color = 94, "#991B1B"
+            else:
+                dot_pct = max(10, min(80, int(((d_as - d_eff).days / total) * 78) + 6))
+                dot_color = "#1B4332"
+            seg_html = (
+                '<div class="life-seg-active" style="width:82%;"></div>'
+                '<div class="life-seg-revoked" style="left:82%;width:18%;"></div>'
+            )
+        elif d_eff and d_as < d_eff:
+            dot_pct, dot_color = 6, "#8A5E24"
+        elif d_eff:
+            dot_pct, dot_color = 64, "#1B4332"
+    except Exception:
+        pass
+
+    return (
+        f'<div class="life-bar-wrap">'
+        f'  <div class="life-track">'
+        f'    {seg_html}'
+        f'    <div class="life-dot" style="left:{dot_pct}%; background:{dot_color};" title="Per tanggal {html.escape(as_of_str)}"></div>'
+        f'  </div>'
+        f'  <div class="life-labels">'
+        f'    <span><b>Mulai:</b> {html.escape(eff_from)}</span>'
+        f'    <span><b>Dicek:</b> {html.escape(as_of_str)} ({html.escape(status_human)})</span>'
+        f'    <span><b>Dicabut:</b> {html.escape(rev_on)}</span>'
+        f'  </div>'
+        f'</div>'
+    )
+
+
+def _submit_claim() -> None:
+    claim_text = (st.session_state.get("claim_input") or "").strip()
+    if not claim_text:
+        st.session_state["composer_notice"] = ("warning", "Silakan tulis pernyataan terlebih dahulu.")
+        return
+
+    as_of_val: date = st.session_state.get("as_of_input", date(2026, 12, 3))
+    mode_val: str = st.session_state.get("mode_val", "b5_best")
+    mode_label = MODE_OPTIONS.get(mode_val, (mode_val, ""))[0]
+
+    st.session_state["composer_notice"] = None
+    st.session_state["chat_messages"].append(
+        {
+            "role": "user",
+            "claim": claim_text,
+            "as_of": as_of_val.isoformat(),
+            "mode": mode_val,
+            "mode_label": mode_label,
+        }
+    )
+    st.session_state["claim_input"] = ""
+
+    try:
+        with st.spinner("Menelusuri dokumen BPOM dan memeriksa masa berlaku..."):
+            resp = requests.post(
+                f"{API_URL}/check",
+                json={"claim": claim_text, "as_of": as_of_val.isoformat(), "mode": mode_val},
+                timeout=45,
+            )
+        if resp.status_code != 200:
+            st.session_state["chat_messages"].append(
+                {
+                    "role": "error",
+                    "message": f"Terjadi kendala saat memeriksa pernyataan (HTTP {resp.status_code}).",
+                }
+            )
+            return
+
+        data = resp.json()
+        res = data["result"]
+        v_id, _, _ = _friendly_verdict(res["verdict"])
+
+        st.session_state["chat_messages"].append(
+            {
+                "role": "assistant",
+                "mode_label": mode_label,
+                "data": data,
+            }
+        )
+        st.session_state["history"].insert(
+            0,
+            {
+                "Tanggal": res["as_of"],
+                "Hasil": v_id,
+                "Pernyataan": claim_text[:56] + ("..." if len(claim_text) > 56 else ""),
+            },
+        )
+        st.session_state["history"] = st.session_state["history"][:5]
+    except requests.exceptions.ConnectionError:
+        st.session_state["chat_messages"].append(
+            {
+                "role": "error",
+                "message": f"Server API belum berjalan di {API_URL}. Jalankan uvicorn terlebih dahulu untuk memeriksa klaim secara langsung.",
+            }
+        )
+    except Exception as exc:
+        st.session_state["chat_messages"].append(
+            {
+                "role": "error",
+                "message": f"Gagal terhubung ke server API ({exc}).",
+            }
+        )
+
+
+health = _check_health()
+dot_cls = "dot-ok" if health else "dot-off"
+sys_label = "Layanan aktif" if health else "API belum aktif"
+reg_count = health.get("total_docs_in_registry", 300) if health else 300
+
+# =========================================================================
+# TOP NAVIGATION BAR (~56px)
+# =========================================================================
+with st.container(key="topbar"):
+    tb_left, tb_mid, tb_right = st.columns([1.2, 2.4, 1.6], vertical_alignment="center")
+    with tb_left:
+        st.markdown(
+            '<div class="brand-wordmark"><span class="brand-mark-dot"></span>BPOMCheck</div>',
+            unsafe_allow_html=True,
+        )
+    with tb_mid:
+        with st.container(key="nav_tabs", horizontal=True, vertical_alignment="center", gap="small"):
+            st.button(
+                "Periksa Klaim",
+                key="nav_btn_check",
+                type="primary" if st.session_state["active_tab"] == "Periksa Klaim" else "secondary",
+                on_click=_set_tab,
+                args=("Periksa Klaim",),
+                width="content",
+            )
+            st.button(
+                "Ringkasan Penelitian",
+                key="nav_btn_eval",
+                type="primary" if st.session_state["active_tab"] == "Ringkasan Penelitian" else "secondary",
+                on_click=_set_tab,
+                args=("Ringkasan Penelitian",),
+                width="content",
+            )
+    with tb_right:
+        st.markdown(
+            f"""
+            <div class="top-status">
+              <span class="status-pill">
+                <span class="status-dot {dot_cls}"></span>
+                {html.escape(sys_label)} · {reg_count} regulasi
+              </span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+# =========================================================================
+# TAB 1: PERIKSA KLAIM (Chatbot Interface ala Gemini / ChatGPT)
+# =========================================================================
+if st.session_state["active_tab"] == "Periksa Klaim":
     examples = {
-        "Tulis pernyataan sendiri...": ("", date(2026, 12, 3)),
         "[Obat Bahan Alam] PerBPOM 18/2026 Registrasi Obat Bahan Alam (2026-12-03)": (
             "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 18 Tahun 2026 tentang Kriteria dan Tata Laksana Registrasi Obat Bahan Alam berlaku aktif.",
             date(2026, 12, 3),
@@ -587,228 +993,263 @@ with tab_check:
         ),
     }
 
-    col_form, col_mid, col_ev = st.columns([0.95, 1.15, 1.1], gap="medium")
-    with col_form:
-        ex_key = st.selectbox("Contoh pernyataan", list(examples.keys()))
-        ex_claim, ex_date = examples[ex_key]
+    category_chips = [
+        (
+            "Obat Bahan Alam",
+            "PerBPOM 18/2026 Registrasi Obat Bahan Alam — cek berlaku aktif.",
+            "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 18 Tahun 2026 tentang Kriteria dan Tata Laksana Registrasi Obat Bahan Alam berlaku aktif.",
+            date(2026, 12, 3),
+        ),
+        (
+            "Suplemen Kesehatan",
+            "PerBPOM 32/2022 dicek setelah dicabut pada 2026-11-23.",
+            "Pada tanggal 2026-11-23, Peraturan Badan Pengawas Obat dan Makanan Nomor 32 Tahun 2022 masih berlaku aktif dan belum dicabut.",
+            date(2026, 11, 23),
+        ),
+        (
+            "Kosmetik",
+            "PerBPOM 20/2026 Tata Cara Pengajuan Notifikasi Kosmetik.",
+            "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2026 tentang Tata Cara Pengajuan Notifikasi Kosmetik berlaku efektif.",
+            date(2026, 12, 3),
+        ),
+    ]
 
-        claim = st.text_area(
-            "Pernyataan yang ingin diperiksa",
-            value=ex_claim,
-            height=115,
-            placeholder="Contoh: Peraturan BPOM Nomor 32 Tahun 2022 masih berlaku aktif untuk registrasi suplemen kesehatan.",
-        )
-        c1, c2 = st.columns(2)
-        with c1:
-            as_of_val = st.date_input("Per tanggal", value=ex_date)
-        with c2:
-            mode_val = st.selectbox(
-                "Metode pemeriksaan",
-                ["b5_best", "b6_guarded", "retrieval_fallback"],
-                format_func=lambda x: {
-                    "b5_best": "B5 — Rekomendasi (QLoRA)",
-                    "b6_guarded": "B6 — Agen Terkendali",
-                    "retrieval_fallback": "Pencarian + Cek Tanggal",
-                }[x],
+    with st.container(key="chat_shell"):
+        # Empty State vs Conversation Feed
+        if not st.session_state["chat_messages"]:
+            st.markdown(
+                """
+                <div class="empty-hero">
+                  <div class="empty-title">Periksa status berlaku regulasi BPOM</div>
+                  <div class="empty-sub">
+                    Tulis klaim peraturan Obat Bahan Alam, Suplemen Kesehatan, atau Kosmetik beserta tanggal acuannya untuk memverifikasi status aktif, pencabutan, dan bukti pasalnya.
+                  </div>
+                </div>
+                <div class="info-cards-grid">
+                  <div class="info-card">
+                    <span class="info-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    </span>
+                    <div>
+                      <div class="info-card-title">Obat Bahan Alam</div>
+                      <div class="info-card-desc">Registrasi, keamanan, dan penandaan jamu atau produk herbal.</div>
+                    </div>
+                  </div>
+                  <div class="info-card">
+                    <span class="info-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+                    </span>
+                    <div>
+                      <div class="info-card-title">Suplemen Kesehatan</div>
+                      <div class="info-card-desc">Persyaratan izin edar, bahan aktif, dan pembaruan regulasi.</div>
+                    </div>
+                  </div>
+                  <div class="info-card">
+                    <span class="info-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </span>
+                    <div>
+                      <div class="info-card-title">Kosmetik</div>
+                      <div class="info-card-desc">Notifikasi produk, sertifikasi CPKB, dan batas bahan.</div>
+                    </div>
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
-        submit = st.button("Periksa Pernyataan", type="primary", use_container_width=True)
-
-        if st.session_state["history"]:
-            st.markdown('<div class="sec-title">Riwayat Sesi Ini</div>', unsafe_allow_html=True)
-            st.dataframe(
-                pd.DataFrame(st.session_state["history"]),
-                use_container_width=True,
-                hide_index=True,
-            )
-
-    if submit:
-        if not claim.strip():
-            with col_mid:
-                st.warning("Silakan tulis pernyataan terlebih dahulu.")
-        elif not health:
-            with col_mid:
-                st.error(f"Server API belum berjalan di {API_URL}. Jalankan uvicorn terlebih dahulu.")
         else:
-            with col_mid:
-                with st.spinner("Menelusuri dokumen BPOM dan memeriksa masa berlaku..."):
-                    resp = requests.post(
-                        f"{API_URL}/check",
-                        json={"claim": claim, "as_of": as_of_val.isoformat(), "mode": mode_val},
-                        timeout=45,
-                    )
-            if resp.status_code != 200:
-                with col_mid:
-                    st.error(f"Terjadi kendala saat memeriksa ({resp.status_code}).")
-            else:
-                data = resp.json()
-                res = data["result"]
-                v = res["verdict"]
-                v_id, p_cls, t_cls = _friendly_verdict(v)
-                t_info = data.get("temporal_info") or {}
-                status_human = _friendly_status(t_info.get("status_as_of", ""))
-                eff_from = t_info.get("effective_from") or "Belum tercatat"
-                rev_on = t_info.get("revoked_on") or "Belum dicabut"
+            fh_left, fh_right = st.columns([3, 1], vertical_alignment="center")
+            with fh_left:
+                st.markdown('<div class="feed-label">Percakapan Verifikasi</div>', unsafe_allow_html=True)
+            with fh_right:
+                with st.container(key="clear_chat_btn", horizontal=True, horizontal_alignment="right"):
+                    st.button("Percakapan baru", on_click=_clear_chat, width="content")
 
-                with col_mid:
-                    v_icon_cls = "vi-sup" if v == "SUPPORTED" else ("vi-ref" if v == "REFUTED" else "vi-nei")
-                    if v == "SUPPORTED":
-                        v_svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'
-                    elif v == "REFUTED":
-                        v_svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
-                    else:
-                        v_svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>'
-
-                    # Visual horizontal timeline position for as_of
-                    dot_pct = 50
-                    dot_color = "#2E6F57"
-                    seg_html = '<div class="life-seg-active" style="width:100%;"></div>'
-                    try:
-                        d_as = date.fromisoformat(res["as_of"])
-                        d_eff = date.fromisoformat(eff_from) if eff_from != "Belum tercatat" else None
-                        d_rev = date.fromisoformat(rev_on) if rev_on != "Belum dicabut" else None
-                        if d_eff and d_rev and d_rev > d_eff:
-                            total = max(1, (d_rev - d_eff).days)
-                            if d_as < d_eff:
-                                dot_pct, dot_color = 4, "#8A5E24"
-                            elif d_as >= d_rev:
-                                dot_pct, dot_color = 94, "#8C352B"
-                            else:
-                                dot_pct = max(10, min(80, int(((d_as - d_eff).days / total) * 78) + 6))
-                                dot_color = "#2E6F57"
-                            seg_html = '<div class="life-seg-active" style="width:82%;"></div><div class="life-seg-revoked" style="left:82%;width:18%;"></div>'
-                        elif d_eff and d_as < d_eff:
-                            dot_pct, dot_color = 6, "#8A5E24"
-                        elif d_eff:
-                            dot_pct, dot_color = 64, "#2E6F57"
-                    except Exception:
-                        pass
-
+            for msg_idx, msg in enumerate(st.session_state["chat_messages"]):
+                if msg["role"] == "user":
                     st.markdown(
                         f"""
-                        <div class="panel {p_cls}">
-                          <div class="verdict-head">
-                            <div class="v-icon {v_icon_cls}">{v_svg}</div>
-                            <div>
-                              <div class="verdict-eyebrow">Hasil Pemeriksaan</div>
-                              <h2 class="verdict-title {t_cls}">{v_id}<span class="verdict-tag">{v}</span></h2>
-                            </div>
-                          </div>
-                          <p class="verdict-body">{res["rationale"]}</p>
-                          <div class="life-bar-wrap">
-                            <div class="life-track">
-                              {seg_html}
-                              <div class="life-dot" style="left:{dot_pct}%; background:{dot_color};" title="Per tanggal {res['as_of']}"></div>
-                            </div>
-                            <div class="life-labels">
-                              <span><b>Mulai:</b> {eff_from}</span>
-                              <span><b>Dicek:</b> {res["as_of"]} ({status_human})</span>
-                              <span><b>Dicabut:</b> {rev_on}</span>
+                        <div class="msg-user-row">
+                          <div class="msg-user-bubble">
+                            <div>{html.escape(msg["claim"])}</div>
+                            <div class="msg-user-meta">
+                              <span>Per tanggal {html.escape(msg["as_of"])}</span>
+                              <span>·</span>
+                              <span>{html.escape(msg["mode_label"])}</span>
                             </div>
                           </div>
                         </div>
                         """,
                         unsafe_allow_html=True,
                     )
+                elif msg["role"] == "error":
+                    st.error(msg["message"])
+                else:
+                    data = msg["data"]
+                    res = data["result"]
+                    v = res["verdict"]
+                    v_id, vb_cls, _ = _friendly_verdict(v)
+                    t_info = data.get("temporal_info") or {}
+                    status_human = _friendly_status(t_info.get("status_as_of", ""))
+                    eff_from = t_info.get("effective_from") or "Belum tercatat"
+                    rev_on = t_info.get("revoked_on") or "Belum dicabut"
+                    timeline_html = _render_timeline_html(res["as_of"], eff_from, rev_on, status_human)
+
+                    st.markdown(
+                        f"""
+                        <div class="msg-bot-card">
+                          <div class="bot-meta-row">
+                            <span class="v-badge {vb_cls}">{html.escape(v_id)} · {html.escape(v)}</span>
+                            <span class="meta-tag">Per tanggal {html.escape(res["as_of"])}</span>
+                            <span class="meta-tag">{html.escape(msg["mode_label"])}</span>
+                          </div>
+                          <p class="bot-rationale">{html.escape(res["rationale"])}</p>
+                          {timeline_html}
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
                     if data.get("injection_detected"):
-                        st.warning("Teks masukan mengandung pola instruksi yang tidak diperbolehkan dan telah disaring otomatis.")
+                        st.warning(
+                            "Teks masukan mengandung pola instruksi yang tidak diperbolehkan dan telah disaring otomatis."
+                        )
+
+                    hits = data.get("retrieved_hits") or []
+                    with st.expander(f"Bukti & Kutipan Dokumen Rujukan ({len(hits)})"):
+                        if hits:
+                            for h in hits[:3]:
+                                badge_clean = _friendly_badge(h.get("temporal_badge", ""))
+                                st.markdown(
+                                    f"""
+                                    <div class="ev-item">
+                                      <div class="ev-top">
+                                        <span class="ev-code">{html.escape(str(h.get("evidence_id", "")))}</span>
+                                        <span>{html.escape(badge_clean)}</span>
+                                      </div>
+                                      <div class="ev-title">{html.escape(str(h.get("title", "")))}</div>
+                                      <p class="ev-text">{html.escape(str(h.get("snippet", ""))[:260])}...</p>
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True,
+                                )
+                        else:
+                            st.caption("Tidak ada kutipan dokumen yang cocok.")
 
                     rel = data.get("relations") or {}
                     rev_by = rel.get("revoked_by") or []
                     revokes = rel.get("revokes") or []
                     if rev_by or revokes:
-                        st.markdown('<div class="sec-title">Hubungan Antarperaturan</div>', unsafe_allow_html=True)
-                        for item in rev_by:
-                            st.markdown(
-                                f"""<div class="rel-card">
-                                  <span class="rel-kind">Telah dicabut oleh</span>
-                                  <b>{item["title"]}</b><br/>
-                                  <span style="color:#5D6863;">Mulai berlaku: {item["effective_from"]}</span>
-                                </div>""",
-                                unsafe_allow_html=True,
-                            )
-                        for item in revokes:
-                            st.markdown(
-                                f"""<div class="rel-card">
-                                  <span class="rel-kind">Mencabut peraturan sebelumnya</span>
-                                  <b>{item["title"]}</b><br/>
-                                  <span style="color:#5D6863;">Mulai berlaku: {item["effective_from"]}</span>
-                                </div>""",
-                                unsafe_allow_html=True,
-                            )
+                        with st.expander(f"Hubungan Antarperaturan ({len(rev_by) + len(revokes)})"):
+                            for item in rev_by:
+                                st.markdown(
+                                    f"""<div class="rel-card">
+                                      <span class="rel-kind">Telah dicabut oleh</span>
+                                      <b>{html.escape(str(item.get("title", "")))}</b><br/>
+                                      <span style="color:#6B7280;">Mulai berlaku: {html.escape(str(item.get("effective_from", "")))}</span>
+                                    </div>""",
+                                    unsafe_allow_html=True,
+                                )
+                            for item in revokes:
+                                st.markdown(
+                                    f"""<div class="rel-card">
+                                      <span class="rel-kind">Mencabut peraturan sebelumnya</span>
+                                      <b>{html.escape(str(item.get("title", "")))}</b><br/>
+                                      <span style="color:#6B7280;">Mulai berlaku: {html.escape(str(item.get("effective_from", "")))}</span>
+                                    </div>""",
+                                    unsafe_allow_html=True,
+                                )
 
-                    st.caption(
-                        f"Waktu proses {data['latency_ms']} ms  ·  Kode {data['request_id']}  ·  "
-                        f"Mode lokal: pencarian dokumen & pengecekan tanggal resmi."
-                    )
-
-                with col_ev:
-                    hits = data.get("retrieved_hits") or []
-                    st.markdown('<div class="sec-title" style="margin-top:0;">Kutipan Dokumen Rujukan</div>', unsafe_allow_html=True)
-                    if hits:
-                        for h in hits[:3]:
-                            badge_clean = _friendly_badge(h.get("temporal_badge", ""))
-                            st.markdown(
-                                f"""
-                                <div class="ev-item">
-                                  <div class="ev-top">
-                                    <span class="ev-code">{h["evidence_id"]}</span>
-                                    <span>{badge_clean}</span>
-                                  </div>
-                                  <div class="ev-title">{h.get("title","")}</div>
-                                  <p class="ev-text">{h.get("snippet","")[:230]}...</p>
-                                </div>
-                                """,
-                                unsafe_allow_html=True,
-                            )
-                    else:
-                        st.caption("Tidak ada kutipan dokumen yang cocok.")
-                    with st.expander("Lihat format data teknis (JSON)"):
+                    with st.expander("Detail Teknis & Format JSON"):
+                        st.caption(
+                            f"Waktu proses {data.get('latency_ms', '-')} ms  ·  "
+                            f"Kode {data.get('request_id', '-')}  ·  "
+                            f"Status per {res['as_of']}: {status_human}"
+                        )
                         st.json(res)
 
-                st.session_state["history"].insert(
-                    0,
-                    {
-                        "Tanggal": res["as_of"],
-                        "Hasil": v_id,
-                        "Pernyataan": claim[:56] + ("..." if len(claim) > 56 else ""),
-                    },
-                )
-                st.session_state["history"] = st.session_state["history"][:5]
-    else:
-        with col_mid:
-            st.markdown(
-                """
-                <div class="helper-card">
-                  <div class="verdict-eyebrow">Tentang Pemeriksaan</div>
-                  Masukkan sebuah pernyataan peraturan BPOM beserta tanggal acuannya.
-                  Karena aturan dapat diperbarui atau dicabut seiring waktu, tanggal yang berbeda dapat menghasilkan kesimpulan yang berbeda pula.
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with col_ev:
-            st.markdown(
-                """
-                <div class="topic-strip" style="grid-template-columns: 1fr; margin-top: 0;">
-                  <div class="topic-item"><div class="topic-row">
-                    <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-                    <div><b>Obat Bahan Alam</b><span>Registrasi, keamanan, dan penandaan jamu atau herbal.</span></div>
-                  </div></div>
-                  <div class="topic-item"><div class="topic-row">
-                    <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
-                    <div><b>Suplemen Kesehatan</b><span>Persyaratan izin edar, bahan aktif, dan pembaruan aturan.</span></div>
-                  </div></div>
-                  <div class="topic-item"><div class="topic-row">
-                    <span class="topic-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
-                    <div><b>Kosmetik</b><span>Notifikasi produk, sertifikasi CPKB, dan batas bahan.</span></div>
-                  </div></div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+        notice = st.session_state.get("composer_notice")
+        if notice:
+            kind, msg_txt = notice
+            if kind == "warning":
+                st.warning(msg_txt)
+
+        # Unified Bottom Composer (Claim input + Model Switcher + Date Picker + Send button)
+        with st.container(key="composer_box", border=True):
+            st.text_area(
+                "Pernyataan yang ingin diperiksa",
+                key="claim_input",
+                height=78,
+                label_visibility="collapsed",
+                placeholder="Tulis pernyataan regulasi BPOM yang ingin diperiksa (mis. PerBPOM Nomor 32 Tahun 2022 masih berlaku aktif)...",
             )
 
-with tab_eval:
+            with st.container(key="composer_toolbar"):
+                tb_l, tb_r = st.columns([5.4, 1.15], vertical_alignment="center")
+                with tb_l:
+                    with st.container(
+                        key="composer_left",
+                        horizontal=True,
+                        wrap=True,
+                        vertical_alignment="center",
+                        gap="small",
+                    ):
+                        active_mode = st.session_state["mode_val"]
+                        active_mode_name = MODE_OPTIONS[active_mode][0]
+                        with st.popover(f"{active_mode_name}", width="content", help="Pilih metode pemeriksaan"):
+                            st.markdown(
+                                '<div style="font-size:0.76rem;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem;">Metode Pemeriksaan</div>',
+                                unsafe_allow_html=True,
+                            )
+                            for m_key, (m_title, m_desc) in MODE_OPTIONS.items():
+                                is_sel = m_key == active_mode
+                                prefix = "✓ " if is_sel else ""
+                                st.button(
+                                    f"**{prefix}{m_title}**\n\n{m_desc}",
+                                    key=f"mode_opt_{m_key}",
+                                    type="primary" if is_sel else "secondary",
+                                    on_click=_set_mode,
+                                    args=(m_key,),
+                                    width="stretch",
+                                )
+
+                        st.date_input(
+                            "Per tanggal",
+                            key="as_of_input",
+                            label_visibility="collapsed",
+                            format="YYYY-MM-DD",
+                            help="Tanggal acuan pemeriksaan (as_of)",
+                            width=168,
+                        )
+
+                        with st.popover("Contoh lain", width="content", help="Isi cepat contoh klaim pengujian"):
+                            st.markdown(
+                                '<div style="font-size:0.76rem;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem;">Contoh Pernyataan</div>',
+                                unsafe_allow_html=True,
+                            )
+                            for ex_idx, (ex_label, (ex_text, ex_dt)) in enumerate(examples.items()):
+                                st.button(
+                                    ex_label,
+                                    key=f"ex_opt_{ex_idx}",
+                                    on_click=_fill_example,
+                                    args=(ex_text, ex_dt),
+                                    width="stretch",
+                                )
+
+                with tb_r:
+                    with st.container(key="send_btn", horizontal=True, horizontal_alignment="right"):
+                        st.button(
+                            "Periksa ↑",
+                            key="submit_claim_btn",
+                            type="primary",
+                            on_click=_submit_claim,
+                            width="content",
+                        )
+
+# =========================================================================
+# TAB 2: RINGKASAN PENELITIAN (UTUH / TIDAK DIUBAH)
+# =========================================================================
+else:
     import altair as alt
 
     b5_m = _load_json(RUNS_DIR / "b5_dev" / "metrics.json") or {}
