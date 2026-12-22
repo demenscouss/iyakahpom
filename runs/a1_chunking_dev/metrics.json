@@ -1,0 +1,32 @@
+{
+  "fixed": {
+    "num_qrels_queries": 18,
+    "recall@5": 0.5278,
+    "recall@10": 0.5278,
+    "ndcg@10": 0.4708,
+    "mrr@10": 0.4722,
+    "num_chunks": 29234,
+    "index_mb": 40.87,
+    "mean_latency_ms": 85.86
+  },
+  "heading": {
+    "num_qrels_queries": 18,
+    "recall@5": 0.5278,
+    "recall@10": 0.5556,
+    "ndcg@10": 0.5114,
+    "mrr@10": 0.519,
+    "num_chunks": 28588,
+    "index_mb": 39.03,
+    "mean_latency_ms": 82.56
+  },
+  "hierarchical": {
+    "num_qrels_queries": 18,
+    "recall@5": 0.5278,
+    "recall@10": 0.5278,
+    "ndcg@10": 0.4819,
+    "mrr@10": 0.4861,
+    "num_chunks": 56786,
+    "index_mb": 93.61,
+    "mean_latency_ms": 189.45
+  }
+}
