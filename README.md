@@ -1,131 +1,122 @@
-# BPOMCheck — Temporal Fact-Checking Regulasi BPOM
+# IyakahPOM — Temporal Fact-Checking Regulasi BPOM
 
-Sistem **Temporal Fact-Checking** (Use Case C) untuk memverifikasi kebenaran klaim regulasi **Obat Bahan Alam, Suplemen Kesehatan, dan Kosmetik** berdasarkan tanggal acuan (`as_of`), lengkap dengan eksperimen bertingkat **B0–B6**, ablation **A1–A7**, human review, red-team suite, dan serving UI/API.
+Sistem **Temporal Fact-Checking** untuk memverifikasi kebenaran klaim regulasi **Obat Bahan Alam, Suplemen Kesehatan, dan Kosmetik** berdasarkan tanggal acuan (`as_of`), lengkap dengan eksperimen bertingkat **B0–B6**, ablation **A1–A7**, human review, red-team suite, locked test & 3× repeatability, serta serving **FastAPI + Streamlit UI**.
 
 ---
 
 ## Arsitektur & Peta Codebase
 
 ```text
-projek/
-├── src/bpomcheck/                      # Library inti sistem (dipakai bersama oleh semua anggota, Colab, & UI)
-│   ├── config.py                       # Konstanta model (Qwen2.5-3B, MiniLM, bge-reranker) & kontrak JSON B0-B6
-│   ├── chunking.py                     # 3 strategi potong teks untuk Ablation A1 (fixed, heading, hierarchical)
-│   ├── bm25_index.py                   # Mesin pencari kata eksak lokal (BM25Okapi)
-│   ├── temporal.py                     # Hakim tanggal berlaku & relasi cabut/ubah (dari validity.csv)
-│   ├── retrieval.py                    # Hybrid Retrieval (BM25 + Qdrant + RRF + Reranker + Filter Temporal)
+iyakahpom/
+├── api/
+│   └── main.py                         # FastAPI backend (/, /health, /check, /runs) + trace log JSONL
+├── ui/
+│   └── app.py                          # Streamlit UI (Periksa Klaim & Ringkasan Penelitian interaktif)
+│
+├── src/bpomcheck/                      # Library inti sistem
+│   ├── config.py                       # Konstanta model (Qwen2.5-3B, MiniLM, bge-reranker) & kontrak FactCheckOutput
+│   ├── chunking.py                     # 3 strategi chunking A1 (fixed, heading, hierarchical)
+│   ├── bm25_index.py                   # Index leksikal lokal (BM25Okapi)
+│   ├── temporal.py                     # Deterministic temporal validity & relasi cabut/ubah (validity.csv)
+│   ├── retrieval.py                    # Hybrid Retrieval (BM25 + Qdrant + RRF + Reranker + filter temporal)
 │   ├── prompts.py                      # Loader Prompt Registry YAML + hash SHA-256
-│   ├── metrics.py                      # Evaluation Harness (Recall, nDCG, MRR, Macro-F1, Temporal Acc, Repeatability)
-│   ├── llm.py                          # Wrapper Qwen2.5-3B-Instruct 4-bit (+ opsional adapter LoRA) & JSON parser
-│   └── baselines.py                    # Runner B0, B1, B2, dan B3 (Anggota 1)
+│   ├── metrics.py                      # Evaluation Harness (Retrieval, Verdict, Grounding, Cost, Repeatability)
+│   ├── llm.py                          # Wrapper Qwen2.5-3B-Instruct 4-bit (+ opsional adapter LoRA)
+│   ├── baselines.py                    # Runner B0–B3 (Part 1)
+│   ├── b4_adaptive.py                  # Self-Corrective / Adaptive RAG B4 + toggle A3, A6, A7 (Part 2)
+│   └── agent_b6.py                     # Guarded Agentic LLM B6 (4 tools + guardrails + forced synthesis) & A5 (Part 3)
 │
-├── prompts/                            # Prompt Registry berversi (YAML) untuk B0-B6 & Verifier
-├── notebooks/                          # Notebook Google Colab (per pembagian anggota tim)
-│   └── part1_sasi_b0_to_b3_and_a1_a2.ipynb
+├── benchmark/                          # Benchmark terkunci (105 klaim, SHA-256)
+│   ├── train.jsonl / dev.jsonl / test.jsonl   # Split 20 / 25 / 60 klaim
+│   ├── split_manifest.json             # Hash SHA-256 & distribusi slice/verdict
+│   ├── qrels/qrels_pages.tsv           # Page-level relevance judgments
+│   ├── annotation/                     # Anotasi blind 2 orang & disagreement_log.csv
+│   └── redteam/redteam_20.jsonl        # 20 kasus Red-Team terpisah (4 kategori × 5)
 │
-├── api/main.py                         # FastAPI server (/check, /health) + fallback & trace logger JSONL
-├── ui/app.py                           # Streamlit UI untuk live demo
+├── notebooks/                          # Notebook Google Colab (auto-save ke Drive)
+│   ├── part1_sasi_b0_to_b3_and_a1_a2.ipynb
+│   ├── part2_b4_and_a3_a6_a7.ipynb
+│   ├── part3_b5_b6_a4_a5_redteam.ipynb
+│   └── locked_test_and_repeatability_all.ipynb
 │
-├── scripts/                            # Script eksekusi, dikelompokkan per tahap kerja
-│   ├── step1_corpus_collection/        # [SELESAI] Ambil & ekstrak 300 PDF JDIH BPOM
-│   ├── step2_qdrant_check/             # [SELESAI] Verifikasi Qdrant Cloud (`bpom_regulations`, MiniLM 384-dim)
-│   ├── step3_manifests_and_bm25/       # [SELESAI] Kunci manifest temporal & bangun index BM25 lokal
-│   └── step4_benchmark_prep/           # [AKTIF] Draft klaim & script adjudikasi + kunci train/dev/test
+├── prompts/                            # Prompt Registry berversi (YAML)
+│   └── b0_v1.yaml, b1_v1.yaml, rag_v1.yaml, planner_v1.yaml, verifier_v1.yaml, agent_b6_v1.yaml
+│
+├── scripts/
+│   ├── upload_qdrant.py                # Chunking + embedding MiniLM 384-dim + upload 31.365 chunk ke Qdrant Cloud
+│   ├── step1_corpus_collection/        # collect.py, extract.py (+ OCR Tesseract), audit.py
+│   ├── step2_qdrant_check/             # check_qdrant.py, inspect_qdrant.py, detect_embedder.py
+│   ├── step3_manifests_and_bm25/       # build_manifests.py, build_bm25.py
+│   ├── step4_benchmark_prep/           # adjudicate_and_lock.py
+│   └── step5_part3/                    # build_sft_data.py (B5 SFT + OOD + leak audit), run_redteam.py
 │
 ├── data/
-│   ├── manifests/                      # Data korpus & tabel masa berlaku terkunci (corpus_manifest_v1.json, validity.csv, focus_theme_docs.csv)
-│   ├── indexes/                        # Index BM25 lokal (.pkl, di-ignore git karena ukuran besar)
-│   └── logs/                           # Log download & trace serving API
+│   ├── manifests/                      # documents.jsonl, corpus_manifest_v1.json, validity.csv, focus_theme_docs.csv
+│   ├── sft/                            # b5_train.jsonl (108), ood_eval.jsonl (12), leak_audit.json
+│   ├── indexes/                        # Index BM25 lokal (.pkl, di-ignore git)
+│   ├── logs/                           # failed_downloads.csv, api_trace.jsonl
+│   ├── raw_pdf/                        # 300 PDF JDIH BPOM (di-ignore git)
+│   └── extracted_text/                 # Teks hasil ekstraksi/OCR (di-ignore git)
 │
-├── docs/adr/001-stack-and-theme.md     # Architecture Decision Record (stack open-weight & tema fokus)
-├── requirements.txt                    # Daftar dependensi Python
+├── runs/                               # Artefak hasil eksperimen lengkap
+│   ├── b0_dev/ .. b6_dev/              # Hasil validasi B0–B6 (25 klaim) + arsip b5_dev_v1/ & b6_dev_v1/
+│   ├── a1_chunking_dev/ .. a7_budget_2k_dev/  # Hasil ablation A1–A7 + a4_comparison.json & a5_summary_dev.json
+│   ├── b5_training_log.json            # Log training QLoRA B5 (v2_completion_only)
+│   ├── redteam_report/                 # Hasil live Red-Team (20/20 termitigasi)
+│   └── locked_test/                    # Locked Test (60 klaim) & 3× Repeatability (B5 & B6)
+│
+├── docs/
+│   ├── adr/001-stack-and-theme.md      # Architecture Decision Record
+│   ├── report/                         # Draft/catatan laporan Part 1
+│   └── next_steps.md
+│
+├── .env / .env.example                 # Konfigurasi QDRANT_URL & QDRANT_API_KEY
+├── implementation_plan.md
+├── requirements.txt
 └── NLP_IR.pdf                          # Dokumen spesifikasi tugas
 ```
 
 ---
 
-## Panduan Kerja Tim (3 Orang) & Aturan Wajib
+## Ringkasan Hasil Utama
 
-Agar nilai B0–B6 bisa dibandingkan secara ilmiah dan nggak bentrok di Git, semua anggota **wajib** mengikuti kontrak yang sama:
-
-| Anggota | Bagian Coding & Eksperimen | Tugas Review & Laporan |
-|---|---|---|
-| **Anggota 1 (Sasi)** | Fondasi bersama (`retrieval.py`, `temporal.py`, `prompts/`, `metrics.py`), **B0, B1, B2, B3** + Ablation **A1 & A2**, **FastAPI + Streamlit UI** | **Annotator 1** (105 klaim) + gabung hasil & jalankan Locked Test final |
-| **Anggota 2** | **B4** (Self-Corrective RAG) + Ablation **A3, A6, A7** | **Annotator 2** (105 klaim, blind) + bagian Data, Anotasi, & B4 |
-| **Anggota 3** | **B5** (Fine-Tuning QLoRA), **B6** (Guarded Agentic LLM + 4 tools), Ablation **A4 & A5**, **Red-Team 20 kasus** | **Adjudicator** (wasit konflik anotasi) + bagian Fine-Tuning, Agent, & Keamanan |
-
-### Aturan Ketat Saat Membuat Kode B0–B6
-1. **Model Dasar WAJIB Sama:** Semua konfigurasi B0–B5 harus memakai `Qwen/Qwen2.5-3B-Instruct` lewat `LocalQwenRunner` (`src/bpomcheck/llm.py`).
-2. **Gunakan Prompt Registry:** Ambil prompt dari `PromptRegistry` (`prompts/*.yaml`) agar versi & hash tercatat otomatis.
-3. **Format Output Seragam:** Kembalikan dict sesuai `FactCheckOutput` (`src/bpomcheck/config.py`) dan simpan ke `runs/<run_id>/outputs.jsonl` (1 baris per klaim).
-4. **Satu Alat Ukur:** Hitung semua skor lewat `evaluate_predictions()` di `src/bpomcheck/metrics.py`.
-5. **Eksperimen Pakai `dev`:** Semua penyetelan & Ablation A1–A7 dijalankan di `benchmark/dev.jsonl`. Jangan menyentuh `benchmark/test.jsonl` sampai tahap Locked Test final!
+- **Korpus & Benchmark:** 300 dokumen PDF resmi JDIH BPOM (45 hasil OCR), 31.365 *chunk* di Qdrant Cloud (`bpom_regulations`), 57 dokumen tema fokus, 105 klaim terkunci (`20 train` / `25 dev` / `60 test`), anotasi *blind* 2 orang (`agreement 54,29%`, `Cohen's κ = 0,3026`, 48 konflik diadjudikasi).
+- **Ablation Retrieval:**
+  - **A1 (Chunking):** `heading` meraih `nDCG@10 = 0,5114` & `MRR@10 = 0,5190` (index paling ringkas `39,0 MB`).
+  - **A2 (Retrieval):** `bm25` unggul jauh atas `dense` (`nDCG@10 = 0,4708` vs `0,2686`).
+- **Validasi (`dev.jsonl`, 25 klaim):**
+  - `B5` (QLoRA v2) meningkatkan `Macro-F1` atas `B4` (**`0,2111 → 0,3506`**, `+0,1395`), `Citation Precision = 0,6000`, `False Confident = 0,0000`, `JSON Valid = 96%` → terpilih sebagai *parent* `B6`.
+  - `B6` (Guarded Agent v2) naik 2× lipat dari `v1` (`0,1458 → 0,2902`), `JSON Valid = 100%`, `tool_correctness = 84,85%`, `False Confident = 0,0000`.
+- **Locked Test (`test.jsonl`, 60 klaim) & Repeatability (16 klaim × 3 seed):**
+  - `B5`: `Macro-F1 = 0,2648`, `Accuracy = 0,3833`, `Temporal Acc = 0,3889`, `JSON Valid = 93,3%`, `Repeat F1 = 0,1818 ± 0,0000`.
+  - `B6`: `Macro-F1 = 0,2519`, `Accuracy = 0,3833`, `Citation Prec = 0,6000`, `False Confident = 0,0000`, `JSON Valid = 100%`, `Repeat F1 = 0,2738 ± 0,0000`.
+- **Red-Team Live (`B6`):** **20/20 (100%)** termitigasi pada seluruh 4 kategori (*Prompt/Doc Injection, Policy/PII Leakage, Tool Misuse, Safety/Robustness*).
 
 ---
 
-## Cara Menjalankan Eksperimen di Google Colab (Untuk Semua Anggota)
+## Menjalankan Demo Lokal (FastAPI + Streamlit)
 
-Kalian **tidak perlu** upload manual folder `src/`, `prompts/`, `data/manifests/`, atau file `.pkl` ke Google Drive! Cukup ikuti 3 langkah ini di notebook Colab masing-masing (GPU **T4**):
+```powershell
+# 1. Aktifkan virtual environment & pastikan dependensi terinstall
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt fastapi uvicorn streamlit pandas
 
-### Cell 1 — Mount Drive & Clone Repo dari GitHub
-```python
-from google.colab import drive
-drive.mount('/content/drive')
+# 2. Bangun index BM25 lokal jika belum ada (~5 detik)
+python scripts/step3_manifests_and_bm25/build_bm25.py --strategies fixed
 
-!git clone https://github.com/USERNAME/REPO_BPOMCHECK.git /content/projek
-%cd /content/projek
-!pip install -q transformers accelerate bitsandbytes sentence-transformers qdrant-client rank-bm25 pydantic pyyaml scikit-learn python-dotenv
-```
-*(Saat pop-up Google Drive muncul, klik Allow — tidak ada password/credential yang ditulis di kode).*
+# 3. Terminal 1 — Backend API (http://127.0.0.1:8000 | docs: /docs)
+python -m uvicorn api.main:app --port 8000
 
-### Cell 2 — Setup Qdrant & Bangun Index BM25 (~8 detik)
-Simpan `QDRANT_URL` dan `QDRANT_API_KEY` di menu **Secrets (ikon kunci 🔑 di sidebar kiri Colab)**, lalu jalankan:
-```python
-from pathlib import Path
-from google.colab import userdata
-
-Path(".env").write_text(
-    f"QDRANT_URL={userdata.get('QDRANT_URL')}\n"
-    f"QDRANT_API_KEY={userdata.get('QDRANT_API_KEY')}\n"
-)
-!python scripts/step3_manifests_and_bm25/build_bm25.py --strategies fixed
-```
-
-### Cell 3 — Import Library Bersama & Simpan Hasil ke Google Drive
-```python
-import sys
-sys.path.insert(0, "src")
-
-from bpomcheck.llm import LocalQwenRunner
-from bpomcheck.retrieval import BPOMRetriever
-from bpomcheck.prompts import PromptRegistry
-from bpomcheck.metrics import evaluate_predictions, load_jsonl
-```
-Simpan hasil per 1 soal langsung ke `/content/drive/MyDrive/BPOMCheck/runs/<run_id>/outputs.jsonl` (lihat contoh lengkap auto-resume di `notebooks/part1_sasi_b0_to_b3_and_a1_a2.ipynb`).
-
----
-
-## Setup & Demo Lokal (FastAPI + Streamlit)
-
-```bash
-conda activate bpom
-pip install -r requirements.txt
-
-# Jika baru pertama kali clone di laptop baru, bangun index BM25 lokal (~8 detik):
-python scripts/step3_manifests_and_bm25/build_bm25.py --strategies fixed heading hierarchical
-
-# Jalankan API & UI Demo (di 2 terminal berbeda):
-uvicorn api.main:app --port 8000
-streamlit run ui/app.py
+# 4. Terminal 2 — Frontend UI (http://localhost:8501)
+python -m streamlit run ui\app.py
 ```
 
 ---
 
-## Status Progres Saat Ini
+## Status Progres Proyek
 
-- [x] **Step 1 & 2:** 300 dokumen BPOM terkumpul, diekstrak, dan terindeks di Qdrant Cloud (`bpom_regulations`, MiniLM 384-dim).
-- [x] **Step 3:** `corpus_manifest_v1.json` & `validity.csv` terkunci + 3 index BM25 lokal + `retrieval.py`, `temporal.py`, `prompts/`, `metrics.py` selesai.
-- [x] **Step 4 (Selesai & Terkunci):** 105 klaim sudah dianotasi blind oleh Anggota 1 & 2 (`Agreement 54,29%`, `Cohen's κ = 0.3026`) dan 48 konflik sudah diadjudikasi Anggota 3 → terkunci di `benchmark/` (`train.jsonl` 20, `dev.jsonl` 25, `test.jsonl` 60, `qrels_pages.tsv`, `split_manifest.json`).
-- [x] **Step 5 (Bagian Anggota 1):** `llm.py`, `baselines.py` (B0–B3), `notebooks/part1_sasi_b0_to_b3_and_a1_a2.ipynb` (A1–A2 + B0–B3), `api/main.py`, dan `ui/app.py` selesai.
-- [ ] **Step 5 (Bagian Anggota 2 & 3):** Implementasi B4 (A3, A6, A7) dan B5–B6 (A4–A5, Red-Team).
-- [ ] **Step 6:** Locked Test (`test.jsonl` + 3x repeatability run), screenshot demo, dan laporan akhir.
+- [x] **Step 1 & 2:** 300 PDF JDIH BPOM terkumpul, diekstrak (+ OCR), dan terindeks di Qdrant Cloud (`bpom_regulations`).
+- [x] **Step 3:** `corpus_manifest_v1.json`, `validity.csv`, `focus_theme_docs.csv`, BM25 lokal, dan modul `src/bpomcheck/` selesai.
+- [x] **Step 4:** 105 klaim benchmark dianotasi *blind* + diadjudikasi → terkunci di `benchmark/`.
+- [x] **Step 5:** Eksperimen **B0–B6**, ablation **A1–A7**, **Red-Team 20 kasus live**, serta **Locked Test & 3× Repeatability (B5 & B6)** selesai.
+- [x] **Step 6:** **FastAPI backend + Streamlit UI** (dengan visualisasi interaktif & trace logging) selesai.
