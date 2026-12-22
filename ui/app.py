@@ -21,7 +21,7 @@ RUNS_DIR = ROOT_DIR / "runs"
 API_URL = os.getenv("BPOMCHECK_API_URL", "http://127.0.0.1:8000")
 
 st.set_page_config(
-    page_title="BPOMCheck — Verifikasi Regulasi BPOM",
+    page_title="IyakahPOM? — Verifikasi Regulasi BPOM",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -916,7 +916,7 @@ with st.container(key="topbar"):
     tb_left, tb_mid, tb_right = st.columns([1.2, 2.4, 1.6], vertical_alignment="center")
     with tb_left:
         st.markdown(
-            '<div class="brand-wordmark"><span class="brand-mark-dot"></span>BPOMCheck</div>',
+            '<div class="brand-wordmark"><span class="brand-mark-dot"></span>IyakahPOM?</div>',
             unsafe_allow_html=True,
         )
     with tb_mid:
@@ -1094,6 +1094,12 @@ if st.session_state["active_tab"] == "Periksa Klaim":
                     eff_from = t_info.get("effective_from") or "Belum tercatat"
                     rev_on = t_info.get("revoked_on") or "Belum dicabut"
                     timeline_html = _render_timeline_html(res["as_of"], eff_from, rev_on, status_human)
+                    if v == "SUPPORTED":
+                        lead_html = '<strong style="color:#1B4332;">Iya!</strong> '
+                    elif v == "REFUTED":
+                        lead_html = '<strong style="color:#991B1B;">Enggak!</strong> '
+                    else:
+                        lead_html = ""
 
                     st.markdown(
                         f"""
@@ -1103,7 +1109,7 @@ if st.session_state["active_tab"] == "Periksa Klaim":
                             <span class="meta-tag">Per tanggal {html.escape(res["as_of"])}</span>
                             <span class="meta-tag">{html.escape(msg["mode_label"])}</span>
                           </div>
-                          <p class="bot-rationale">{html.escape(res["rationale"])}</p>
+                          <p class="bot-rationale">{lead_html}{html.escape(res["rationale"])}</p>
                           {timeline_html}
                         </div>
                         """,
