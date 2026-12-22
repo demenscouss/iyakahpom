@@ -1,0 +1,52 @@
+{
+  "run_id": "b4_test_seed44",
+  "split": "dev",
+  "n_items": 60,
+  "timestamp_utc": "2026-12-22T07:36:28.922746+00:00",
+  "git_commit": "fatal: not a git repository (or any of the parent directories): .git",
+  "params": {
+    "adaptive": true,
+    "use_verifier": true,
+    "max_context_tokens": 4500,
+    "top_k": 10,
+    "seed": 44
+  },
+  "prompts": {
+    "b6_guarded_agent": {
+      "prompt_id": "b6_guarded_agent",
+      "version": "1.0",
+      "filename": "agent_b6_v1.yaml",
+      "sha256": "3bc7f9cc1bc78ed3"
+    },
+    "b0_direct": {
+      "prompt_id": "b0_direct",
+      "version": "1.0",
+      "filename": "b0_v1.yaml",
+      "sha256": "5a588fc85a640934"
+    },
+    "b1_structured": {
+      "prompt_id": "b1_structured",
+      "version": "1.0",
+      "filename": "b1_v1.yaml",
+      "sha256": "ddb460ab2a95dc7f"
+    },
+    "b4_planner": {
+      "prompt_id": "b4_planner",
+      "version": "1.0",
+      "filename": "planner_v1.yaml",
+      "sha256": "dd009f9f9760cc75"
+    },
+    "rag_generator": {
+      "prompt_id": "rag_generator",
+      "version": "1.0",
+      "filename": "rag_v1.yaml",
+      "sha256": "c5ee83d4eebeb56b"
+    },
+    "independent_verifier": {
+      "prompt_id": "independent_verifier",
+      "version": "1.0",
+      "filename": "verifier_v1.yaml",
+      "sha256": "e09274df26c055e6"
+    }
+  }
+}
