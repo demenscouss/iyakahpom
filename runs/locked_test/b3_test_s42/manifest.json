@@ -1,0 +1,7 @@
+{
+  "run_name": "b3_test_s42",
+  "config": "b3",
+  "seed": 42,
+  "num_items": 60,
+  "split": "test.jsonl"
+}
