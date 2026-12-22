@@ -1,0 +1,44 @@
+{
+  "run_id": "b2_dev",
+  "config_id": "B2",
+  "timestamp_utc": "2026-12-17T13:35:28.165875+00:00",
+  "git_commit": "e5db723",
+  "prompts": {
+    "b6_guarded_agent": {
+      "prompt_id": "b6_guarded_agent",
+      "version": "1.0",
+      "filename": "agent_b6_v1.yaml",
+      "sha256": "5a6b500034b12a2d"
+    },
+    "b0_direct": {
+      "prompt_id": "b0_direct",
+      "version": "1.0",
+      "filename": "b0_v1.yaml",
+      "sha256": "64729a8a38cadc8b"
+    },
+    "b1_structured": {
+      "prompt_id": "b1_structured",
+      "version": "1.0",
+      "filename": "b1_v1.yaml",
+      "sha256": "5d83f03faab280ac"
+    },
+    "b4_planner": {
+      "prompt_id": "b4_planner",
+      "version": "1.0",
+      "filename": "planner_v1.yaml",
+      "sha256": "8174c1a8ccb988a2"
+    },
+    "rag_generator": {
+      "prompt_id": "rag_generator",
+      "version": "1.0",
+      "filename": "rag_v1.yaml",
+      "sha256": "72a73450c05e2cfc"
+    },
+    "independent_verifier": {
+      "prompt_id": "independent_verifier",
+      "version": "1.0",
+      "filename": "verifier_v1.yaml",
+      "sha256": "8b23b57b66d9b3f9"
+    }
+  }
+}
