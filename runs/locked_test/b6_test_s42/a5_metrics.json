@@ -1,0 +1,8 @@
+{
+  "num_items": 60,
+  "total_tool_calls": 236,
+  "tool_correctness": 0.839,
+  "unsafe_call_rate": 0.161,
+  "budget_overrun_rate": 1.0,
+  "temporal_check_rate": 0.0833
+}

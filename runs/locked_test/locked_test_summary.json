@@ -1,0 +1,28 @@
+[
+  {
+    "config": "b5",
+    "macro_f1": 0.2648,
+    "accuracy": 0.3833,
+    "temporal_accuracy": 0.3889,
+    "citation_precision": 0.4444,
+    "evidence_recall": 0.1,
+    "false_refusal_rate": 0.825,
+    "false_confident_rate": 0.05,
+    "json_valid_rate": 0.9333,
+    "repeat_f1_mean": 0.1818,
+    "repeat_f1_std": 0.0
+  },
+  {
+    "config": "b6",
+    "macro_f1": 0.2519,
+    "accuracy": 0.3833,
+    "temporal_accuracy": 0.3333,
+    "citation_precision": 0.6,
+    "evidence_recall": 0.0625,
+    "false_refusal_rate": 0.875,
+    "false_confident_rate": 0.0,
+    "json_valid_rate": 1.0,
+    "repeat_f1_mean": 0.2738,
+    "repeat_f1_std": 0.0
+  }
+]

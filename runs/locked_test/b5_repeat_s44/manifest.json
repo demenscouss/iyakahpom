@@ -1,0 +1,7 @@
+{
+  "run_name": "b5_repeat_s44",
+  "config": "b5",
+  "seed": 44,
+  "num_items": 16,
+  "split": "test_subset_16"
+}
