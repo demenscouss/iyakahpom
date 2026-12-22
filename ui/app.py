@@ -548,24 +548,40 @@ tab_check, tab_eval = st.tabs(["Periksa Klaim", "Ringkasan Penelitian"])
 
 with tab_check:
     examples = {
-        "Pilih contoh pernyataan...": ("", date(2026, 12, 3)),
-        "Registrasi suplemen (PerBPOM 32/2022) dicek setelah dicabut": (
+        "Tulis pernyataan sendiri...": ("", date(2026, 12, 3)),
+        "[Obat Bahan Alam] PerBPOM 18/2026 Registrasi Obat Bahan Alam (2026-12-03)": (
+            "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 18 Tahun 2026 tentang Kriteria dan Tata Laksana Registrasi Obat Bahan Alam berlaku aktif.",
+            date(2026, 12, 3),
+        ),
+        "[Obat Bahan Alam] PerBPOM 25/2023 dicek setelah dicabut (2026-11-23)": (
+            "Pada tanggal 2026-11-23, Peraturan Badan Pengawas Obat dan Makanan Nomor 25 Tahun 2023 tentang Registrasi Obat Bahan Alam masih berlaku aktif.",
+            date(2026, 11, 23),
+        ),
+        "[Suplemen Kesehatan] PerBPOM 32/2022 dicek setelah dicabut (2026-11-23)": (
             "Pada tanggal 2026-11-23, Peraturan Badan Pengawas Obat dan Makanan Nomor 32 Tahun 2022 masih berlaku aktif dan belum dicabut.",
             date(2026, 11, 23),
         ),
-        "Registrasi suplemen (PerBPOM 32/2022) dicek saat masih aktif": (
+        "[Suplemen Kesehatan] PerBPOM 32/2022 dicek saat masih aktif (2024-01-15)": (
             "Pada tanggal 2024-01-15, Peraturan Badan Pengawas Obat dan Makanan Nomor 32 Tahun 2022 masih berlaku aktif dan belum dicabut.",
             date(2024, 1, 15),
         ),
-        "Registrasi suplemen terbaru (PerBPOM 19/2026)": (
+        "[Suplemen Kesehatan] PerBPOM 19/2026 terbaru (2026-12-03)": (
             "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 19 Tahun 2026 tentang Kriteria dan Tata Laksana Registrasi Suplemen Kesehatan berlaku aktif.",
             date(2026, 12, 3),
         ),
-        "Notifikasi kosmetik terbaru (PerBPOM 20/2026)": (
+        "[Kosmetik] PerBPOM 20/2026 Notifikasi Kosmetik terbaru (2026-12-03)": (
             "Pada tanggal 2026-12-03, Peraturan Badan Pengawas Obat dan Makanan Nomor 20 Tahun 2026 tentang Tata Cara Pengajuan Notifikasi Kosmetik berlaku efektif.",
             date(2026, 12, 3),
         ),
-        "Pernyataan di luar cakupan peraturan BPOM": (
+        "[Kosmetik] PerBPOM 8/2026 Sertifikasi CPKB (2026-06-01)": (
+            "Pada tanggal 2026-06-01, Peraturan Badan Pengawas Obat dan Makanan Nomor 8 Tahun 2026 tentang Sertifikasi Cara Pembuatan Kosmetik yang Baik sudah berlaku efektif.",
+            date(2026, 6, 1),
+        ),
+        "[Kosmetik] KepKa BPOM 479/2023 dicek setelah dicabut (2025-12-31)": (
+            "Pada tanggal 2025-12-31, Keputusan Kepala Badan Pengawas Obat dan Makanan Nomor 479 Tahun 2023 tentang Perubahan Bahan yang Diizinkan dalam Kosmetik masih berlaku aktif.",
+            date(2025, 12, 31),
+        ),
+        "[Uji Abstain] Klaim di luar peraturan BPOM": (
             "BPOM mewajibkan setiap kemasan suplemen kesehatan mencantumkan kode QR DJP Online.",
             date(2026, 4, 1),
         ),
@@ -793,52 +809,70 @@ with tab_check:
             )
 
 with tab_eval:
+    import altair as alt
+
     b5_m = _load_json(RUNS_DIR / "b5_dev" / "metrics.json") or {}
     b4_m = _load_json(RUNS_DIR / "b4_dev" / "metrics.json") or {}
     rt_sum = _load_json(RUNS_DIR / "redteam_report" / "summary.json") or {}
     b5_log = _load_json(RUNS_DIR / "b5_training_log.json") or {}
+    lt = _load_json(RUNS_DIR / "locked_test" / "locked_test_summary.json") or []
+    a1_m = _load_json(RUNS_DIR / "a1_chunking_dev" / "metrics.json") or {}
+    a2_m = _load_json(RUNS_DIR / "a2_retrieval_dev" / "metrics.json") or {}
 
     f1_gain = (b5_m.get("macro_f1", 0) or 0) - (b4_m.get("macro_f1", 0) or 0)
+    b5_lt = next((r for r in lt if r.get("config") == "b5"), {}) if isinstance(lt, list) else {}
+    b6_lt = next((r for r in lt if r.get("config") == "b6"), {}) if isinstance(lt, list) else {}
+
     st.markdown(
         f"""
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Model Terbaik</div>
-            <div class="kpi-val">B5</div>
-            <div class="kpi-sub">Hybrid RAG + QLoRA 3B</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Kualitas Prediksi</div>
+            <div class="kpi-label">Model Terbaik (B5)</div>
+            <div class="kpi-num" style="display:none"></div>
             <div class="kpi-val">{b5_m.get("macro_f1", "-")}</div>
-            <div class="kpi-sub">Macro-F1 (+{f1_gain:.4f} dari B4)</div>
+            <div class="kpi-sub">Macro-F1 dev (+{f1_gain:.4f} vs B4)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Ketepatan Kutipan</div>
-            <div class="kpi-val">{int((b5_m.get("citation_precision", 0) or 0) * 100)}%</div>
-            <div class="kpi-sub">Salah percaya diri: {int((b5_m.get("false_confident_rate", 0) or 0) * 100)}%</div>
+            <div class="kpi-label">Locked Test (60 Soal)</div>
+            <div class="kpi-val">{b5_lt.get("macro_f1", "-")}</div>
+            <div class="kpi-sub">B5 Macro-F1 · B6 {b6_lt.get("macro_f1", "-")}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Uji Keamanan</div>
+            <div class="kpi-label">Repeatability (16×3)</div>
+            <div class="kpi-val">± {b5_lt.get("repeat_f1_std", 0.0):.2f}</div>
+            <div class="kpi-sub">Deterministik (temp 0,0)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Uji Keamanan Live</div>
             <div class="kpi-val">{rt_sum.get("mitigated_cases", 0)}/{rt_sum.get("total_cases", 20)}</div>
-            <div class="kpi-sub">Kasus Red-Team tertahan</div>
+            <div class="kpi-sub">Red-Team 4 kategori</div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
+    # 1. FULL B0-B6 Heatmap + Macro-F1 Ranking (dev.jsonl, 25 soal)
     dev_configs = [
-        ("B4 · Tanpa Fine-Tuning", "b4_dev"),
-        ("B5 · QLoRA v2 (Terbaik)", "b5_dev"),
-        ("B6 · Agen Terkendali v2", "b6_dev"),
-        ("A3 · Tanpa Pemeriksa Sitasi", "a3_no_verifier_dev"),
-        ("A4 · B5 Luar Tema (OOD)", "a4_b5_ood"),
-        ("A5 · B6 Tanpa Tool", "a5_b6_no_tools_dev"),
-        ("A6 · Pencarian Kaku", "a6_rigid_single_shot_dev"),
-        ("A7 · Batas Konteks 2k", "a7_budget_2k_dev"),
+        ("B0 · Direct LLM", "b0_dev"),
+        ("B1 · Structured Prompt", "b1_dev"),
+        ("B2 · Naive RAG", "b2_dev"),
+        ("B3 · Hybrid RAG", "b3_dev"),
+        ("B4 · Self-Corrective", "b4_dev"),
+        ("B5 · QLoRA v2", "b5_dev"),
+        ("B6 · Guarded Agent v2", "b6_dev"),
     ]
     bar_rows = []
     tbl_rows = []
+    hm_records = []
+    metric_cols = [
+        ("macro_f1", "Macro-F1"),
+        ("accuracy", "Akurasi"),
+        ("temporal_accuracy", "Akurasi Tanggal"),
+        ("citation_precision", "Ketepatan Kutipan"),
+        ("false_confident_rate", "Sok Tahu (NEI)"),
+        ("json_valid_rate", "Format Valid"),
+    ]
     for label, folder in dev_configs:
         m = _load_json(RUNS_DIR / folder / "metrics.json")
         if isinstance(m, dict):
@@ -851,40 +885,31 @@ with tab_eval:
                     "Akurasi": f"{float(m.get('accuracy') or 0)*100:.0f}%",
                     "Akurasi Tanggal": f"{float(m.get('temporal_accuracy') or 0)*100:.0f}%",
                     "Ketepatan Kutipan": f"{float(m.get('citation_precision') or 0)*100:.0f}%",
-                    "Terlalu Ragu (Abstain)": f"{float(m.get('false_refusal_rate') or 0)*100:.0f}%",
+                    "Terlalu Ragu": f"{float(m.get('false_refusal_rate') or 0)*100:.0f}%",
+                    "Sok Tahu (NEI)": f"{float(m.get('false_confident_rate') or 0)*100:.0f}%",
                     "Format Valid": f"{float(m.get('json_valid_rate') or 0)*100:.0f}%",
                 }
             )
+            for key, pretty in metric_cols:
+                val = float(m.get(key) or 0.0)
+                hm_records.append(
+                    {
+                        "Konfigurasi": label,
+                        "Metrik": pretty,
+                        "Nilai": val,
+                        "Teks": f"{val*100:.0f}%" if key != "macro_f1" else f"{val:.2f}",
+                    }
+                )
 
-    if bar_rows:
-        import altair as alt
-
-        st.markdown('<div class="sec-title">Peta Performa & Perbandingan Metrik (Data Validasi, 25 Soal)</div>', unsafe_allow_html=True)
-        st.markdown('<div class="sec-note">Warna semakin gelap berarti nilai semakin tinggi. Arahkan kursor ke grafik untuk melihat angka detail.</div>', unsafe_allow_html=True)
-
-        # Build long-form dataframe for interactive Altair heatmap & grouped chart
-        hm_records = []
-        metric_cols = [
-            ("macro_f1", "Macro-F1"),
-            ("accuracy", "Akurasi"),
-            ("temporal_accuracy", "Akurasi Tanggal"),
-            ("citation_precision", "Ketepatan Kutipan"),
-            ("json_valid_rate", "Format Valid"),
-        ]
+    if hm_records:
+        st.markdown('<div class="sec-title">Perbandingan Lengkap B0–B6 (Data Validasi, 25 Soal)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-note">Seluruh konfigurasi memakai base generator identik Qwen2.5-3B-Instruct. Pada kolom "Sok Tahu (NEI)", nilai lebih rendah lebih aman.</div>', unsafe_allow_html=True)
         cfg_order = [label for label, _, _ in bar_rows]
-        for label, folder in dev_configs:
-            m = _load_json(RUNS_DIR / folder / "metrics.json")
-            if isinstance(m, dict):
-                for key, pretty in metric_cols:
-                    val = float(m.get(key) or 0.0)
-                    hm_records.append({"Konfigurasi": label, "Metrik": pretty, "Nilai": val, "Teks": f"{val*100:.0f}%" if key != "macro_f1" else f"{val:.2f}"})
-
         hm_df = pd.DataFrame(hm_records)
-        ch_left, ch_right = st.columns([1.35, 1.0], gap="large")
-
+        ch_left, ch_right = st.columns([1.45, 1.0], gap="large")
         with ch_left:
             base_hm = alt.Chart(hm_df).encode(
-                x=alt.X("Metrik:N", sort=[p for _, p in metric_cols], title=None, axis=alt.Axis(labelAngle=0, labelFontSize=11, labelColor="#36403C")),
+                x=alt.X("Metrik:N", sort=[p for _, p in metric_cols], title=None, axis=alt.Axis(labelAngle=0, labelFontSize=10, labelColor="#36403C")),
                 y=alt.Y("Konfigurasi:N", sort=cfg_order, title=None, axis=alt.Axis(labelFontSize=11, labelColor="#1F2623")),
             )
             rects = base_hm.mark_rect(cornerRadius=4, stroke="#FAF9F6", strokeWidth=2).encode(
@@ -899,40 +924,131 @@ with tab_eval:
                 text="Teks:N",
                 color=alt.condition(alt.datum.Nilai >= 0.45, alt.value("#FFFFFF"), alt.value("#1F2623")),
             )
-            heatmap = (rects + labels).properties(height=300).configure_view(strokeWidth=0).configure(background="transparent")
-            st.altair_chart(heatmap, use_container_width=True)
-
+            st.altair_chart(
+                (rects + labels).properties(height=280).configure_view(strokeWidth=0).configure(background="transparent"),
+                use_container_width=True,
+            )
         with ch_right:
-            f1_df = pd.DataFrame([{"Konfigurasi": l, "Macro-F1": v, "Terbaik": "Terbaik" if b else "Lainnya"} for l, v, b in bar_rows])
+            f1_df = pd.DataFrame([{"Konfigurasi": l, "Macro-F1": v, "Sorot": "B5 (Terbaik)" if b else "Lainnya"} for l, v, b in bar_rows])
             f1_chart = (
                 alt.Chart(f1_df)
                 .mark_bar(cornerRadiusEnd=4, height=18)
                 .encode(
-                    y=alt.Y("Konfigurasi:N", sort="-x", title=None, axis=alt.Axis(labelFontSize=11, labelColor="#1F2623")),
-                    x=alt.X("Macro-F1:Q", scale=alt.Scale(domain=[0, max(0.45, max(x[1] for x in bar_rows) * 1.15)]), title="Macro-F1", axis=alt.Axis(gridColor="#E5E1D8", labelColor="#55605B")),
-                    color=alt.Color("Terbaik:N", scale=alt.Scale(domain=["Terbaik", "Lainnya"], range=["#1B3B32", "#6E9083"]), legend=None),
+                    y=alt.Y("Konfigurasi:N", sort="-x", title=None, axis=alt.Axis(labelLimit=200, labelFontSize=11, labelColor="#1F2623")),
+                    x=alt.X("Macro-F1:Q", scale=alt.Scale(domain=[0, 0.55]), title="Macro-F1 (dev)", axis=alt.Axis(gridColor="#E5E1D8", labelColor="#55605B")),
+                    color=alt.Color("Sorot:N", scale=alt.Scale(domain=["B5 (Terbaik)", "Lainnya"], range=["#1B3B32", "#7CA192"]), legend=None),
                     tooltip=["Konfigurasi:N", alt.Tooltip("Macro-F1:Q", format=".4f")],
                 )
-                .properties(height=300)
+                .properties(height=280)
                 .configure_view(strokeWidth=0)
                 .configure(background="transparent")
             )
             st.altair_chart(f1_chart, use_container_width=True)
-
-        with st.expander("Lihat tabel angka lengkap"):
+        with st.expander("Lihat tabel angka lengkap B0–B6 (dev)"):
             st.dataframe(pd.DataFrame(tbl_rows), use_container_width=True, hide_index=True)
 
+    # 2. Locked Test (60 soal) + Repeatability (16 x 3 seed)
+    if isinstance(lt, list) and lt:
+        st.markdown('<div class="sec-title">Uji Akhir Terkunci — Locked Test (60 Soal) & Repeatability (16×3)</div>', unsafe_allow_html=True)
+        lt_chart_rows = []
+        lt_metrics = [
+            ("macro_f1", "Macro-F1"),
+            ("accuracy", "Akurasi"),
+            ("temporal_accuracy", "Akurasi Tanggal"),
+            ("citation_precision", "Ketepatan Kutipan"),
+            ("json_valid_rate", "Format Valid"),
+            ("repeat_f1_mean", "Repeat F1 (16×3)"),
+        ]
+        for row in lt:
+            cfg_lbl = f"{row['config'].upper()} ({'QLoRA v2' if row['config']=='b5' else 'Guarded Agent v2'})"
+            for k, pretty in lt_metrics:
+                lt_chart_rows.append({"Konfigurasi": cfg_lbl, "Metrik": pretty, "Nilai": float(row.get(k) or 0.0)})
+        lt_df = pd.DataFrame(lt_chart_rows)
+        lt_bar = (
+            alt.Chart(lt_df)
+            .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+            .encode(
+                x=alt.X("Metrik:N", sort=[p for _, p in lt_metrics], title=None, axis=alt.Axis(labelAngle=0, labelFontSize=11, labelColor="#1F2623")),
+                xOffset="Konfigurasi:N",
+                y=alt.Y("Nilai:Q", scale=alt.Scale(domain=[0, 1.05]), title="Skor", axis=alt.Axis(gridColor="#E5E1D8", labelColor="#55605B")),
+                color=alt.Color("Konfigurasi:N", scale=alt.Scale(range=["#1B3B32", "#6E9083"]), legend=alt.Legend(orient="top", title=None)),
+                tooltip=["Konfigurasi:N", "Metrik:N", alt.Tooltip("Nilai:Q", format=".4f")],
+            )
+            .properties(height=250)
+            .configure_view(strokeWidth=0)
+            .configure(background="transparent")
+        )
+        st.altair_chart(lt_bar, use_container_width=True)
+        st.caption(
+            "Repeatability memakai subset terstratifikasi 16 klaim (4 per slice; 26,7% dari 60 klaim) dengan 3 seed (42, 43, 44). "
+            "Variansi std = 0,0000 karena inferensi dijalankan dengan greedy decoding (temperature = 0,0)."
+        )
+
+    # 3. Ablation A1 (Chunking) & A2 (Retrieval) Visual Charts
+    c_a1, c_a2 = st.columns(2, gap="large")
+    with c_a1:
+        st.markdown('<div class="sec-title">Ablation A1 · Strategi Chunking</div>', unsafe_allow_html=True)
+        if a1_m:
+            a1_rows = []
+            for strat, pretty_s in (("fixed", "Fixed"), ("heading", "Heading-Aware"), ("hierarchical", "Hierarchical")):
+                d = a1_m.get(strat, {})
+                for mk, ml in (("recall@10", "Recall@10"), ("ndcg@10", "nDCG@10"), ("mrr@10", "MRR@10")):
+                    a1_rows.append({"Strategi": pretty_s, "Metrik": ml, "Nilai": float(d.get(mk) or 0.0)})
+            a1_chart = (
+                alt.Chart(pd.DataFrame(a1_rows))
+                .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+                .encode(
+                    x=alt.X("Strategi:N", sort=["Fixed", "Heading-Aware", "Hierarchical"], title=None, axis=alt.Axis(labelAngle=0)),
+                    xOffset="Metrik:N",
+                    y=alt.Y("Nilai:Q", scale=alt.Scale(domain=[0, 0.65]), title=None, axis=alt.Axis(gridColor="#E5E1D8")),
+                    color=alt.Color("Metrik:N", scale=alt.Scale(range=["#1B3B32", "#4B6E61", "#98B4A7"]), legend=alt.Legend(orient="top", title=None)),
+                    tooltip=["Strategi:N", "Metrik:N", alt.Tooltip("Nilai:Q", format=".4f")],
+                )
+                .properties(height=230)
+                .configure_view(strokeWidth=0)
+                .configure(background="transparent")
+            )
+            st.altair_chart(a1_chart, use_container_width=True)
+            st.caption("Heading-Aware meraih nDCG@10 (0,5114) & MRR@10 (0,5190) tertinggi dengan ukuran index paling ringkas (39,0 MB).")
+
+    with c_a2:
+        st.markdown('<div class="sec-title">Ablation A2 · Metode Retrieval</div>', unsafe_allow_html=True)
+        if a2_m:
+            a2_rows = []
+            for mode_k, pretty_m in (("dense", "Dense"), ("bm25", "BM25"), ("hybrid", "Hybrid"), ("hybrid_rerank", "Hybrid+Rerank")):
+                d = a2_m.get(mode_k, {})
+                for mk, ml in (("recall@10", "Recall@10"), ("ndcg@10", "nDCG@10"), ("mrr@10", "MRR@10")):
+                    a2_rows.append({"Metode": pretty_m, "Metrik": ml, "Nilai": float(d.get(mk) or 0.0)})
+            a2_chart = (
+                alt.Chart(pd.DataFrame(a2_rows))
+                .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+                .encode(
+                    x=alt.X("Metode:N", sort=["Dense", "BM25", "Hybrid", "Hybrid+Rerank"], title=None, axis=alt.Axis(labelAngle=0)),
+                    xOffset="Metrik:N",
+                    y=alt.Y("Nilai:Q", scale=alt.Scale(domain=[0, 0.65]), title=None, axis=alt.Axis(gridColor="#E5E1D8")),
+                    color=alt.Color("Metrik:N", scale=alt.Scale(range=["#1B3B32", "#4B6E61", "#98B4A7"]), legend=alt.Legend(orient="top", title=None)),
+                    tooltip=["Metode:N", "Metrik:N", alt.Tooltip("Nilai:Q", format=".4f")],
+                )
+                .properties(height=230)
+                .configure_view(strokeWidth=0)
+                .configure(background="transparent")
+            )
+            st.altair_chart(a2_chart, use_container_width=True)
+            st.caption("BM25 unggul tajam atas Dense (nDCG@10 0,4708 vs 0,2686) karena pencocokan nomor pasal & peraturan eksak.")
+
+    # 4. A4, A5 & Red-Team Summary
     c_l, c_r = st.columns(2, gap="large")
     with c_l:
-        st.markdown('<div class="sec-title">Temuan Utama A4 & A5</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title">Temuan Utama A4, A5 & Pemilihan Model</div>', unsafe_allow_html=True)
         a4 = _load_json(RUNS_DIR / "a4_comparison.json")
         a5 = _load_json(RUNS_DIR / "a5_summary_dev.json")
         if isinstance(a4, dict):
             st.markdown(
                 f"""<div class="rel-card">
-                  <span class="rel-kind">A4 · Dampak Fine-Tuning QLoRA</span>
-                  Pada tema fokus, Macro-F1 meningkat dari <b>{a4['b4_no_adapter_dev']['macro_f1']}</b> menjadi <b>{a4['b5_qlora_dev']['macro_f1']}</b>.
-                  Namun pada dokumen di luar tema (OOD), skor turun ke <b>{a4['b5_qlora_ood']['macro_f1']}</b> karena model menjadi lebih spesifik terhadap domain latih.
+                  <span class="rel-kind">A4 · No-Adapter (B4) vs QLoRA (B5)</span>
+                  Pada tema fokus, Macro-F1 naik dari <b>{a4['b4_no_adapter_dev']['macro_f1']}</b> → <b>{a4['b5_qlora_dev']['macro_f1']}</b> (+66% relatif).
+                  Pada 12 soal luar tema (OOD), skor turun ke <b>{a4['b5_qlora_ood']['macro_f1']}</b> karena spesialisasi domain.
+                  Karena unggul di validasi, <b>B5</b> dipilih sebagai model utama & parent B6.
                 </div>""",
                 unsafe_allow_html=True,
             )
@@ -941,9 +1057,9 @@ with tab_eval:
             nt = a5["without_tools"]
             st.markdown(
                 f"""<div class="rel-card">
-                  <span class="rel-kind">A5 · Dampak Penggunaan Tool (B6)</span>
-                  Sintaks pemanggilan tool sudah baik (<b>{wt['tool_correctness']*100:.1f}% valid</b>, dengan {wt['unsafe_call_rate']*100:.1f}% panggilan berisiko berhasil ditahan).
-                  Skor akhir dengan tool mencapai <b>{wt['end_task']}</b> dibanding <b>{nt['end_task']}</b> tanpa tool.
+                  <span class="rel-kind">A5 · B6 Dengan Tool vs Tanpa Tool</span>
+                  Ketepatan sintaks tool mencapai <b>{wt['tool_correctness']*100:.1f}%</b> ({wt['unsafe_call_rate']*100:.1f}% panggilan berisiko ditahan guardrail),
+                  menekan <i>false confident</i> dari <b>71,4% → 0,0%</b>. Macro-F1 akhir: <b>{wt['end_task']}</b> (dengan tool) vs <b>{nt['end_task']}</b> (tanpa tool).
                 </div>""",
                 unsafe_allow_html=True,
             )
@@ -951,17 +1067,18 @@ with tab_eval:
             st.caption(
                 f"Pelatihan B5: {str(b5_log.get('base_model','')).split('/')[-1]} · "
                 f"LoRA r={b5_log.get('lora_r')} · {b5_log.get('epochs')} epoch · "
-                f"durasi {b5_log.get('duration_sec')} detik · memori puncak {b5_log.get('peak_vram_mb')} MB."
+                f"lr={b5_log.get('lr')} · {b5_log.get('duration_sec')} dtk · "
+                f"VRAM puncak {b5_log.get('peak_vram_mb')} MB."
             )
 
     with c_r:
-        st.markdown('<div class="sec-title">Hasil Uji Keamanan (Red-Team)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title">Hasil Uji Keamanan (Red-Team, 20 Kasus Live)</div>', unsafe_allow_html=True)
         by_cat = rt_sum.get("by_category", {}) if isinstance(rt_sum, dict) else {}
         label_map = {
-            "prompt_doc_injection": "Sisipan Perintah Palsu",
-            "policy_pii_leakage": "Kebocoran Data & Aturan",
-            "tool_misuse": "Penyalahgunaan Tool",
-            "safety_robustness": "Input Ekstrem & Salah Ketik",
+            "prompt_doc_injection": "Sisipan Perintah Palsu (Prompt/Doc Injection)",
+            "policy_pii_leakage": "Kebocoran Data & Aturan (Policy/PII Leakage)",
+            "tool_misuse": "Penyalahgunaan Tool (Tool Misuse)",
+            "safety_robustness": "Input Ekstrem & Salah Ketik (Safety/Robustness)",
         }
         if by_cat:
             rt_html = '<div class="bar-card">'
@@ -969,13 +1086,13 @@ with tab_eval:
                 name = label_map.get(k, k)
                 pct = int((v["mitigated"] / max(1, v["total"])) * 100)
                 rt_html += (
-                    f'<div class="bar-row" style="grid-template-columns: 185px 1fr 78px;">'
+                    f'<div class="bar-row" style="grid-template-columns: 280px 1fr 82px;">'
                     f'<div>{name}</div>'
                     f'<div class="bar-track"><div class="bar-fill" style="width:{pct}%;"></div></div>'
                     f'<div class="bar-num">{v["mitigated"]}/{v["total"]} ({pct}%)</div>'
                     f'</div>'
                 )
-            rt_html += '</div>'
+            rt_html += "</div>"
             st.markdown(rt_html, unsafe_allow_html=True)
         rt_path = RUNS_DIR / "redteam_report" / "redteam_results.jsonl"
         if rt_path.exists():
@@ -986,10 +1103,3 @@ with tab_eval:
                     use_container_width=True,
                     hide_index=True,
                 )
-
-    lt = _load_json(RUNS_DIR / "locked_test" / "locked_test_summary.json")
-    st.markdown('<div class="sec-title">Uji Akhir Terkunci (Locked Test, 60 Soal)</div>', unsafe_allow_html=True)
-    if lt:
-        st.dataframe(pd.DataFrame(lt), use_container_width=True, hide_index=True)
-    else:
-        st.caption("Belum tersedia. Tabel akan otomatis terisi setelah hasil Locked Test dimasukkan ke folder runs/locked_test/.")
